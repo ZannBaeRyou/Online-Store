@@ -8,7 +8,7 @@ const links = [
   { href: "/shop", label: "Shop" },
   { href: "/#brands", label: "Brands" },
   { href: "/#about", label: "About" },
-  { href: "/login", label: "Account" },
+  { href: "/account", label: "Account" },
 ];
 
 export default function PillNav() {

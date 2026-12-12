@@ -4,8 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const rpcMock = vi.fn();
 const updateEqMock = vi.fn().mockResolvedValue({ error: null });
 const updateMock = vi.fn(() => ({ eq: vi.fn(() => ({ eq: updateEqMock })) }));
-const deleteEqMock = vi.fn().mockResolvedValue({ error: null });
-const deleteMock = vi.fn(() => ({ eq: deleteEqMock }));
+const deleteMock = vi.fn();
 const singleMock = vi.fn();
 
 vi.mock("@/lib/supabase/admin", () => ({
@@ -50,20 +49,24 @@ describe("/api/webhooks/payment", () => {
     expect(rpcMock).not.toHaveBeenCalled();
   });
 
-  it("calls reserve_stock on valid paid webhook and clears user cart", async () => {
-    singleMock.mockResolvedValueOnce({ data: { id: "ord-1", user_id: "usr-1", total_idr: 500000 } });
-    rpcMock.mockResolvedValueOnce({ data: true, error: null });
+  it("calls reserve_stock on valid paid webhook without wiping cart externally on replay", async () => {
+    singleMock.mockResolvedValue({ data: { id: "ord-1", user_id: "usr-1", total_idr: 500000 } });
+    rpcMock.mockResolvedValue({ data: true, error: null });
 
     const signature = demoProvider.signWebhook({ orderId: "ord-1", status: "paid", amount: 500000 });
-    const req = new NextRequest("http://localhost:3001/api/webhooks/payment", {
+    const req1 = new NextRequest("http://localhost:3001/api/webhooks/payment", {
+      method: "POST",
+      body: JSON.stringify({ orderId: "ord-1", status: "paid", amount: 500000, signature }),
+    });
+    const req2 = new NextRequest("http://localhost:3001/api/webhooks/payment", {
       method: "POST",
       body: JSON.stringify({ orderId: "ord-1", status: "paid", amount: 500000, signature }),
     });
 
-    const res = await POST(req);
-    expect(res.status).toBe(200);
+    expect((await POST(req1)).status).toBe(200);
+    expect((await POST(req2)).status).toBe(200);
     expect(rpcMock).toHaveBeenCalledWith("reserve_stock", { p_order: "ord-1" });
-    expect(deleteEqMock).toHaveBeenCalledWith("user_id", "usr-1");
+    expect(deleteMock).not.toHaveBeenCalled();
   });
 
   it("returns 409 when reserve_stock fails due to insufficient stock", async () => {

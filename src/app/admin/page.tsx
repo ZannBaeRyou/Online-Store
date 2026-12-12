@@ -15,7 +15,10 @@ async function AdminDashboardBody() {
 
   const [{ data: orders }, { data: orderItems }, { data: products }] = await Promise.all([
     supabase.from("orders").select("id, status, total_idr, created_at"),
-    supabase.from("order_items").select("qty, product:products(name)"),
+    supabase
+      .from("order_items")
+      .select("qty, product:products(name), order:orders!inner(status)")
+      .in("order.status", ["paid", "shipped"]),
     supabase.from("products").select("id, name, stock").order("stock", { ascending: true }).limit(5),
   ]);
 

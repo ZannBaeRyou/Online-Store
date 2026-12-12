@@ -2,51 +2,15 @@ import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const getUserMock = vi.fn();
-const orderInsertMock = vi.fn();
-const itemsInsertMock = vi.fn().mockResolvedValue({ error: null });
+const rpcMock = vi.fn();
 
 vi.mock("@/lib/supabase/server", () => ({
   getUser: () => getUserMock(),
-  createSupabaseServerClient: async () => ({
-    from: (table: string) => {
-      if (table === "cart_items") {
-        return {
-          select: () => ({
-            eq: async () => ({
-              data: [
-                {
-                  qty: 2,
-                  product: {
-                    id: "prod-1",
-                    price_idr: 1500000,
-                    stock: 5,
-                    active: true,
-                    name: "Viper V3 Pro",
-                  },
-                },
-              ],
-              error: null,
-            }),
-          }),
-        };
-      }
-      if (table === "orders") {
-        return {
-          insert: (row: unknown) => {
-            orderInsertMock(row);
-            return {
-              select: () => ({
-                single: async () => ({ data: { id: "ord-999", total_idr: 3025000 }, error: null }),
-              }),
-            };
-          },
-        };
-      }
-      if (table === "order_items") {
-        return { insert: itemsInsertMock };
-      }
-      return {};
-    },
+}));
+
+vi.mock("@/lib/supabase/admin", () => ({
+  createSupabaseAdminClient: () => ({
+    rpc: rpcMock,
   }),
 }));
 
@@ -67,8 +31,13 @@ describe("/api/checkout", () => {
     expect(res.status).toBe(401);
   });
 
-  it("recomputes totals from DB prices and ignores client-supplied totalIdr", async () => {
+  it("delegates order creation and pricing solely to create_order_from_cart RPC ignoring client totals", async () => {
     getUserMock.mockResolvedValueOnce({ id: "usr-1" });
+    rpcMock.mockResolvedValueOnce({
+      data: [{ order_id: "ord-999", total_idr: 3025000 }],
+      error: null,
+    });
+
     const req = new NextRequest("http://localhost:3001/api/checkout", {
       method: "POST",
       body: JSON.stringify({
@@ -89,15 +58,15 @@ describe("/api/checkout", () => {
     const json = await res.json();
     expect(json.redirectUrl).toBe("/pay/demo/ord-999");
 
-    // 2 * 1,500,000 + 25,000 flat shipping = 3,025,000 (NOT 1!)
-    expect(orderInsertMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        user_id: "usr-1",
-        subtotal_idr: 3000000,
-        shipping_idr: 25000,
-        total_idr: 3025000,
-        status: "pending",
-      }),
-    );
+    expect(rpcMock).toHaveBeenCalledWith("create_order_from_cart", {
+      p_user: "usr-1",
+      p_address: {
+        fullName: "Fauzan",
+        phone: "+6281234567890",
+        street: "Jl. Sudirman 10",
+        city: "Jakarta",
+        postalCode: "10220",
+      },
+    });
   });
 });

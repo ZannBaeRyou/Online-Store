@@ -34,14 +34,14 @@ export async function processPaymentWebhook(raw: unknown) {
   }
 
   if (status === "paid") {
+    // reserve_stock handles atomic deduction, replay idempotency, and one-time cart clearing
     const { data: reserved, error } = await admin.rpc("reserve_stock", { p_order: orderId });
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
     if (!reserved) {
-      return NextResponse.json({ error: "Insufficient stock to fulfill order" }, { status: 409 });
+      return NextResponse.json({ error: "Order could not be fulfilled (stock or status)" }, { status: 409 });
     }
-    await admin.from("cart_items").delete().eq("user_id", order.user_id);
     return NextResponse.json({ ok: true, status: "paid" });
   }
 

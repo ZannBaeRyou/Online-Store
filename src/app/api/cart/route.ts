@@ -15,7 +15,7 @@ export async function GET() {
 
   const { data, error } = await supabase
     .from("cart_items")
-    .select("id, qty, product:products(id, slug, name, price_idr, stock, images, brand:brands(name))")
+    .select("id, qty, product:products(id, slug, name, price_idr, stock, active, images, brand:brands(name))")
     .eq("user_id", user.id)
     .order("created_at", { ascending: true });
 
@@ -32,12 +32,13 @@ export async function GET() {
       name: string;
       price_idr: number;
       stock: number;
+      active: boolean;
       images: string[];
       brand: { name: string } | { name: string }[] | null;
     } | null;
   };
 
-  const rows = ((data ?? []) as unknown as Row[]).filter((r) => r.product !== null);
+  const rows = ((data ?? []) as unknown as Row[]).filter((r) => r.product !== null && r.product.active);
   const items = rows.map((r) => {
     const p = r.product!;
     const brandName = Array.isArray(p.brand) ? p.brand[0]?.name ?? "" : p.brand?.name ?? "";
@@ -66,9 +67,9 @@ export async function POST(request: NextRequest) {
 
   const body = await request.json().catch(() => ({}));
   const productId = typeof body.productId === "string" ? body.productId : "";
-  const qty = Number(body.qty ?? 1);
-  if (!productId) {
-    return NextResponse.json({ error: "productId is required" }, { status: 400 });
+  const qty = body.qty === undefined ? 1 : body.qty;
+  if (!productId || typeof qty !== "number" || !Number.isInteger(qty) || qty <= 0) {
+    return NextResponse.json({ error: "productId and positive integer qty required" }, { status: 400 });
   }
 
   const supabase = await createSupabaseServerClient();
@@ -124,7 +125,10 @@ export async function PATCH(request: NextRequest) {
 
   const body = await request.json().catch(() => ({}));
   const productId = typeof body.productId === "string" ? body.productId : "";
-  const qty = Number(body.qty);
+  const qty = body.qty;
+  if (!productId || typeof qty !== "number" || !Number.isInteger(qty) || qty < 0) {
+    return NextResponse.json({ error: "Valid productId and non-negative integer qty required" }, { status: 400 });
+  }
 
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
@@ -132,12 +136,22 @@ export async function PATCH(request: NextRequest) {
   }
 
   if (qty === 0) {
-    await supabase.from("cart_items").delete().eq("user_id", user.id).eq("product_id", productId);
+    const { error } = await supabase
+      .from("cart_items")
+      .delete()
+      .eq("user_id", user.id)
+      .eq("product_id", productId);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     return NextResponse.json({ ok: true });
   }
 
-  const { data: product } = await supabase.from("products").select("stock").eq("id", productId).single();
-  if (!product) {
+  const { data: product } = await supabase
+    .from("products")
+    .select("stock, active")
+    .eq("id", productId)
+    .single();
+
+  if (!product || !product.active) {
     return NextResponse.json({ error: "Product not found" }, { status: 404 });
   }
 
@@ -163,11 +177,21 @@ export async function DELETE(request: NextRequest) {
   }
 
   const productId = new URL(request.url).searchParams.get("productId") ?? "";
+  if (!productId) {
+    return NextResponse.json({ error: "productId is required" }, { status: 400 });
+  }
+
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
     return NextResponse.json({ error: "Database not configured" }, { status: 503 });
   }
 
-  await supabase.from("cart_items").delete().eq("user_id", user.id).eq("product_id", productId);
+  const { error } = await supabase
+    .from("cart_items")
+    .delete()
+    .eq("user_id", user.id)
+    .eq("product_id", productId);
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ ok: true });
 }

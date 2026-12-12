@@ -1,5 +1,6 @@
 import { curatedCatalog, type Product } from "./catalog-data";
-import { createSupabaseServerClient } from "./supabase/server";
+import { isSupabaseConfigured } from "./supabase/config";
+import { createSupabasePublicClient } from "./supabase/public";
 
 export type { Product };
 
@@ -48,18 +49,17 @@ function mapDbRow(row: DbRow): Product {
 }
 
 async function loadCatalog(): Promise<Product[]> {
-  try {
-    const supabase = await createSupabaseServerClient();
-    if (!supabase) return curatedCatalog;
-    const { data, error } = await supabase
-      .from("products")
-      .select("id, slug, name, price_idr, stock, images, specs, tagline, featured, active, brand:brands(name, slug), category:categories(name, slug)")
-      .eq("active", true);
-    if (error || !data || data.length === 0) return curatedCatalog;
-    return (data as unknown as DbRow[]).map(mapDbRow);
-  } catch {
-    return curatedCatalog;
-  }
+  if (!isSupabaseConfigured()) return curatedCatalog;
+  const supabase = createSupabasePublicClient();
+  if (!supabase) return curatedCatalog;
+
+  const { data, error } = await supabase
+    .from("products")
+    .select("id, slug, name, price_idr, stock, images, specs, tagline, featured, active, brand:brands(name, slug), category:categories(name, slug)")
+    .eq("active", true);
+
+  if (error || !data) return [];
+  return (data as unknown as DbRow[]).map(mapDbRow);
 }
 
 export async function listProducts(filter: ProductFilter = {}): Promise<Product[]> {
@@ -87,7 +87,14 @@ export async function getProduct(slug: string): Promise<Product | null> {
   return catalog.find((p) => p.active && p.slug === slug) ?? null;
 }
 
-export function listBrands(): { slug: string; name: string }[] {
+export async function listBrands(): Promise<{ slug: string; name: string }[]> {
+  if (isSupabaseConfigured()) {
+    const supabase = createSupabasePublicClient();
+    if (supabase) {
+      const { data } = await supabase.from("brands").select("slug, name").order("name");
+      if (data) return data;
+    }
+  }
   const map = new Map<string, string>();
   for (const p of curatedCatalog) {
     if (p.active) map.set(p.brandSlug, p.brand);
@@ -95,7 +102,14 @@ export function listBrands(): { slug: string; name: string }[] {
   return Array.from(map, ([slug, name]) => ({ slug, name }));
 }
 
-export function listCategories(): { slug: string; name: string }[] {
+export async function listCategories(): Promise<{ slug: string; name: string }[]> {
+  if (isSupabaseConfigured()) {
+    const supabase = createSupabasePublicClient();
+    if (supabase) {
+      const { data } = await supabase.from("categories").select("slug, name").order("name");
+      if (data) return data;
+    }
+  }
   const map = new Map<string, string>();
   for (const p of curatedCatalog) {
     if (p.active) map.set(p.categorySlug, p.category);

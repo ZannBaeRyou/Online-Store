@@ -2,8 +2,18 @@ import { NextResponse, type NextRequest } from "next/server";
 import { rateLimit } from "@/lib/ratelimit";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
+function getClientIp(request: NextRequest): string {
+  return (
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("cf-connecting-ip")?.trim() ||
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "local"
+  );
+}
+
 export async function POST(request: NextRequest) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const ip = getClientIp(request);
   const body = await request.json().catch(() => ({}));
   const phone = typeof body.phone === "string" ? body.phone.trim() : "";
   const token = typeof body.token === "string" ? body.token.trim() : "";
@@ -15,8 +25,9 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const ipAllowed = await rateLimit(`otp:ip:${ip}`, 5, 300);
-  const phoneAllowed = await rateLimit(`otp:phone:${phone}`, 3, 300);
+  const isVerify = Boolean(token);
+  const ipAllowed = await rateLimit(`otp:${isVerify ? "verify" : "send"}:ip:${ip}`, isVerify ? 10 : 5, 300);
+  const phoneAllowed = await rateLimit(`otp:${isVerify ? "verify" : "send"}:phone:${phone}`, isVerify ? 6 : 3, 300);
   if (!ipAllowed || !phoneAllowed) {
     return NextResponse.json(
       { error: "Too many OTP attempts. Please wait a few minutes." },
@@ -32,7 +43,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (token) {
+  if (isVerify) {
     const { error } = await supabase.auth.verifyOtp({ phone, token, type: "sms" });
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 400 });

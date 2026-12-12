@@ -18,14 +18,14 @@ async function ProtectedCheckout() {
 
   const { data } = await supabase
     .from("cart_items")
-    .select("qty, product:products(price_idr)")
+    .select("qty, product:products(price_idr, active)")
     .eq("user_id", user.id);
 
-  type Row = { qty: number; product: { price_idr: number } | { price_idr: number }[] | null };
+  type Row = { qty: number; product: { price_idr: number; active: boolean } | { price_idr: number; active: boolean }[] | null };
   const items = ((data ?? []) as unknown as Row[])
     .map((r) => {
       const prod = Array.isArray(r.product) ? r.product[0] : r.product;
-      return prod ? { priceIdr: prod.price_idr, qty: r.qty } : null;
+      return prod && prod.active ? { priceIdr: prod.price_idr, qty: r.qty } : null;
     })
     .filter((x): x is { priceIdr: number; qty: number } => x !== null);
 

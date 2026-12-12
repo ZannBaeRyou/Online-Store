@@ -1,4 +1,4 @@
--- NOIR Gaming Store initial schema + RLS + atomic stock reservation
+-- NOIR Gaming Store initial schema + RLS + atomic checkout & stock reservation
 
 create extension if not exists "pgcrypto";
 
@@ -111,14 +111,16 @@ as $$
   );
 $$;
 
--- Prevent non-admin users from escalating their own role
+-- Prevent customer/anon JWT sessions from escalating their own role while allowing SQL Editor / service_role promotion
 create or replace function public.guard_profile_role()
 returns trigger
 language plpgsql
 security definer set search_path = public
 as $$
 begin
-  if new.role is distinct from old.role and not public.is_admin() then
+  if new.role is distinct from old.role
+     and auth.role() in ('anon', 'authenticated')
+     and not public.is_admin() then
     raise exception 'Only admins may change roles';
   end if;
   return new;
@@ -130,7 +132,61 @@ create trigger guard_profile_role_trigger
   before update on public.profiles
   for each row execute procedure public.guard_profile_role();
 
--- Atomic stock reservation for webhook idempotency and concurrency safety
+-- Atomic server-side checkout from cart_items (service_role only)
+create or replace function public.create_order_from_cart(p_user uuid, p_address jsonb)
+returns table(order_id uuid, total_idr integer)
+language plpgsql
+security definer set search_path = public
+as $$
+declare
+  v_subtotal integer := 0;
+  v_shipping integer := 25000;
+  v_total integer := 0;
+  v_order_id uuid;
+  v_count integer := 0;
+  v_item record;
+begin
+  for v_item in
+    select ci.product_id, ci.qty, p.name, p.price_idr, p.stock, p.active
+    from public.cart_items ci
+    join public.products p on p.id = ci.product_id
+    where ci.user_id = p_user
+    order by ci.product_id
+  loop
+    if not v_item.active then
+      raise exception 'Product % is no longer active', v_item.name;
+    end if;
+    if v_item.qty <= 0 or v_item.qty > v_item.stock then
+      raise exception 'Insufficient stock for %', v_item.name;
+    end if;
+    v_subtotal := v_subtotal + (v_item.price_idr * v_item.qty);
+    v_count := v_count + 1;
+  end loop;
+
+  if v_count = 0 then
+    raise exception 'Cart is empty';
+  end if;
+
+  v_total := v_subtotal + v_shipping;
+
+  insert into public.orders (user_id, status, subtotal_idr, shipping_idr, total_idr, shipping_address)
+  values (p_user, 'pending', v_subtotal, v_shipping, v_total, coalesce(p_address, '{}'::jsonb))
+  returning id into v_order_id;
+
+  insert into public.order_items (order_id, product_id, qty, unit_price_idr)
+  select v_order_id, ci.product_id, ci.qty, p.price_idr
+  from public.cart_items ci
+  join public.products p on p.id = ci.product_id
+  where ci.user_id = p_user and p.active = true;
+
+  return query select v_order_id, v_total;
+end;
+$$;
+
+revoke execute on function public.create_order_from_cart(uuid, jsonb) from public, anon, authenticated;
+grant execute on function public.create_order_from_cart(uuid, jsonb) to service_role;
+
+-- Atomic stock reservation for webhook idempotency and concurrency safety (service_role only)
 create or replace function public.reserve_stock(p_order uuid)
 returns boolean
 language plpgsql
@@ -140,13 +196,14 @@ declare
   v_order public.orders%rowtype;
   v_item record;
   v_stock integer;
+  v_item_count integer := 0;
 begin
   select * into v_order from public.orders where id = p_order for update;
   if not found then
     return false;
   end if;
 
-  -- Idempotent: duplicate webhook delivery does not deduct twice
+  -- Idempotent: duplicate webhook delivery does not deduct twice or clear newer cart items
   if v_order.stock_deducted then
     return true;
   end if;
@@ -162,9 +219,10 @@ begin
     where oi.order_id = p_order
     order by oi.product_id
   loop
+    v_item_count := v_item_count + 1;
     select stock into v_stock
     from public.products
-    where id = v_item.product_id
+    where id = v_item.product_id and active = true
     for update;
 
     if not found or v_stock < v_item.qty then
@@ -172,6 +230,11 @@ begin
       return false;
     end if;
   end loop;
+
+  if v_item_count = 0 then
+    update public.orders set status = 'failed' where id = p_order;
+    return false;
+  end if;
 
   -- All items available: deduct atomically
   for v_item in
@@ -188,9 +251,15 @@ begin
   set stock_deducted = true, status = 'paid'
   where id = p_order;
 
+  -- Clear user cart once on initial transition to paid
+  delete from public.cart_items where user_id = v_order.user_id;
+
   return true;
 end;
 $$;
+
+revoke execute on function public.reserve_stock(uuid) from public, anon, authenticated;
+grant execute on function public.reserve_stock(uuid) to service_role;
 
 -- Enable Row Level Security
 alter table public.brands enable row level security;
@@ -219,24 +288,16 @@ create policy "Update own profile" on public.profiles for update using (auth.uid
 -- Cart items policies
 create policy "Manage own cart" on public.cart_items for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
--- Orders policies
+-- Orders policies (inserts occur server-side via create_order_from_cart RPC only)
 create policy "Read own or admin orders" on public.orders for select using (auth.uid() = user_id or public.is_admin());
-create policy "Insert own orders" on public.orders for insert with check (auth.uid() = user_id);
 create policy "Admin update orders" on public.orders for update using (public.is_admin()) with check (public.is_admin());
 
--- Order items policies
+-- Order items policies (inserts occur server-side via create_order_from_cart RPC only)
 create policy "Read own or admin order items" on public.order_items
   for select using (
     exists (
       select 1 from public.orders o
       where o.id = order_id and (o.user_id = auth.uid() or public.is_admin())
-    )
-  );
-create policy "Insert own order items" on public.order_items
-  for insert with check (
-    exists (
-      select 1 from public.orders o
-      where o.id = order_id and o.user_id = auth.uid()
     )
   );
 

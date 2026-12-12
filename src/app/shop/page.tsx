@@ -13,6 +13,11 @@ type SearchParams = Promise<{
   q?: string;
 }>;
 
+async function FilterBarSlot() {
+  const [brands, categories] = await Promise.all([listBrands(), listCategories()]);
+  return <ShopFilters brands={brands} categories={categories} />;
+}
+
 async function CatalogResults({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
   const minPrice = sp.minPrice ? Number(sp.minPrice) : undefined;
@@ -50,9 +55,6 @@ async function CatalogResults({ searchParams }: { searchParams: SearchParams }) 
 }
 
 export default function ShopPage({ searchParams }: { searchParams: SearchParams }) {
-  const brands = listBrands();
-  const categories = listCategories();
-
   return (
     <>
       <SmoothScroll />
@@ -73,7 +75,7 @@ export default function ShopPage({ searchParams }: { searchParams: SearchParams 
       <main className="relative -mt-8 rounded-t-[2.5rem] bg-ivory px-6 py-14 md:px-14">
         <div className="mx-auto max-w-6xl space-y-10">
           <Suspense fallback={<div className="h-36 rounded-[2rem] bg-black/5" />}>
-            <ShopFilters brands={brands} categories={categories} />
+            <FilterBarSlot />
           </Suspense>
 
           <Suspense fallback={<div className="grid gap-6 md:grid-cols-3">{[1, 2, 3].map((n) => <div key={n} className="aspect-[4/5] rounded-[2rem] bg-black/10" />)}</div>}>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import HeroPreviewCard from "@/components/HeroPreviewCard";
 import PillNav from "@/components/PillNav";
 import ProductCard from "@/components/ProductCard";
@@ -13,12 +14,69 @@ const stats = [
   { n: "0ms", l: "Visual clutter" },
 ];
 
-export default async function Home() {
+async function HeroPreviewSlot() {
+  const all = await listProducts({});
+  const featured = all.filter((p) => p.featured).slice(0, 4);
+  return <HeroPreviewCard items={featured} />;
+}
+
+async function CatalogShowcaseSections() {
   const all = await listProducts({});
   const featured = all.filter((p) => p.featured);
-  const heroProducts = featured.slice(0, 4);
   const duo = featured.slice(0, 2);
 
+  return (
+    <>
+      <section id="brands" className="bg-ivory px-6 pb-24 md:px-14">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="text-xs uppercase tracking-[0.3em] text-gold">Curated flagships</p>
+            <h2 className="mt-3 text-3xl font-medium leading-tight md:text-5xl">
+              Built for focus from the first click.
+            </h2>
+            <p className="mt-5 text-sm leading-relaxed text-stone">
+              Every mouse, keyboard, headset, and OLED display in NOIR is selected for material honesty,
+              acoustic restraint, and tournament-grade hardware.
+            </p>
+            <Link
+              href="/shop"
+              className="mt-7 inline-block rounded-full bg-obsidian px-6 py-3 text-xs font-medium uppercase tracking-widest text-ivory transition-colors hover:bg-gold"
+            >
+              Browse full catalog
+            </Link>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+            {duo.map((item) => (
+              <ProductCard key={item.slug} product={item} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-ivory px-6 pb-28 md:px-14">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-10 flex items-end justify-between border-t border-black/10 pt-14">
+            <div>
+              <p className="text-xs uppercase tracking-[0.25em] text-stone">Collection</p>
+              <h2 className="mt-2 text-3xl font-medium md:text-4xl">Featured hardware</h2>
+            </div>
+            <Link href="/shop" className="text-sm text-obsidian underline-offset-4 hover:text-gold hover:underline">
+              View all {all.length} →
+            </Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {featured.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default function Home() {
   return (
     <>
       <SmoothScroll />
@@ -65,7 +123,9 @@ export default async function Home() {
           <div className="select-none text-[21vw] font-semibold leading-[0.85] tracking-tighter text-white/[0.06] lg:text-[14vw]">
             NOIR
           </div>
-          <HeroPreviewCard items={heroProducts} />
+          <Suspense fallback={<div className="h-36 w-full max-w-xs rounded-3xl bg-charcoal/60" />}>
+            <HeroPreviewSlot />
+          </Suspense>
         </div>
       </section>
 
@@ -78,51 +138,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="brands" className="bg-ivory px-6 pb-24 md:px-14">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="text-xs uppercase tracking-[0.3em] text-gold">Curated flagships</p>
-            <h2 className="mt-3 text-3xl font-medium leading-tight md:text-5xl">
-              Built for focus from the first click.
-            </h2>
-            <p className="mt-5 text-sm leading-relaxed text-stone">
-              Every mouse, keyboard, headset, and OLED display in NOIR is selected for material honesty,
-              acoustic restraint, and tournament-grade hardware.
-            </p>
-            <Link
-              href="/shop"
-              className="mt-7 inline-block rounded-full bg-obsidian px-6 py-3 text-xs font-medium uppercase tracking-widest text-ivory transition-colors hover:bg-gold"
-            >
-              Browse full catalog
-            </Link>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
-            {duo.map((item) => (
-              <ProductCard key={item.slug} product={item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-ivory px-6 pb-28 md:px-14">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10 flex items-end justify-between border-t border-black/10 pt-14">
-            <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-stone">Collection</p>
-              <h2 className="mt-2 text-3xl font-medium md:text-4xl">Featured hardware</h2>
-            </div>
-            <Link href="/shop" className="text-sm text-obsidian underline-offset-4 hover:text-gold hover:underline">
-              View all 18 →
-            </Link>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {featured.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <Suspense fallback={<div className="h-96 bg-ivory" />}>
+        <CatalogShowcaseSections />
+      </Suspense>
 
       <section id="about" className="bg-ivory px-6 pb-28 md:px-14">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12">

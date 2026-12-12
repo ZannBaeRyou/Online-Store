@@ -26,14 +26,14 @@ export default async function Home() {
 
       <section className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-obsidian px-6 pb-20 pt-36 text-white md:px-14">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,rgba(176,141,60,0.22),transparent_58%)]" />
-        <div className="pointer-events-none absolute right-[-6%] top-20 hidden h-[520px] w-[620px] opacity-85 lg:block">
+        <div className="pointer-events-none absolute right-[2%] top-24 hidden h-[520px] w-[540px] opacity-90 lg:block">
           <Image
-            src="/products/wooting-80he.webp"
-            alt="Wooting 80HE studio showcase"
+            src="/products/steelseries-arctis-nova-pro.webp"
+            alt="Arctis Nova Pro Wireless studio showcase"
             fill
             priority
             className="object-contain drop-shadow-[0_40px_90px_rgba(0,0,0,0.85)]"
-            sizes="620px"
+            sizes="540px"
           />
         </div>
 

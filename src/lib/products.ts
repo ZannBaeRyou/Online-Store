@@ -1,4 +1,5 @@
 import { curatedCatalog, type Product } from "./catalog-data";
+import { createSupabaseServerClient } from "./supabase/server";
 
 export type { Product };
 
@@ -10,12 +11,64 @@ export type ProductFilter = {
   q?: string;
 };
 
+type DbRow = {
+  id: string;
+  slug: string;
+  name: string;
+  price_idr: number;
+  stock: number;
+  images: string[];
+  specs: Record<string, string>;
+  tagline: string;
+  featured: boolean;
+  active: boolean;
+  brand: { name: string; slug: string } | { name: string; slug: string }[] | null;
+  category: { name: string; slug: string } | { name: string; slug: string }[] | null;
+};
+
+function mapDbRow(row: DbRow): Product {
+  const brand = Array.isArray(row.brand) ? row.brand[0] : row.brand;
+  const category = Array.isArray(row.category) ? row.category[0] : row.category;
+  return {
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    brand: brand?.name ?? "",
+    brandSlug: brand?.slug ?? "",
+    category: category?.name ?? "",
+    categorySlug: category?.slug ?? "",
+    priceIdr: row.price_idr,
+    stock: row.stock,
+    images: row.images ?? [],
+    specs: row.specs ?? {},
+    tagline: row.tagline ?? "",
+    featured: row.featured,
+    active: row.active,
+  };
+}
+
+async function loadCatalog(): Promise<Product[]> {
+  try {
+    const supabase = await createSupabaseServerClient();
+    if (!supabase) return curatedCatalog;
+    const { data, error } = await supabase
+      .from("products")
+      .select("id, slug, name, price_idr, stock, images, specs, tagline, featured, active, brand:brands(name, slug), category:categories(name, slug)")
+      .eq("active", true);
+    if (error || !data || data.length === 0) return curatedCatalog;
+    return (data as unknown as DbRow[]).map(mapDbRow);
+  } catch {
+    return curatedCatalog;
+  }
+}
+
 export async function listProducts(filter: ProductFilter = {}): Promise<Product[]> {
+  const catalog = await loadCatalog();
   const brand = filter.brand?.trim().toLowerCase();
   const category = filter.category?.trim().toLowerCase();
   const q = filter.q?.trim().toLowerCase();
 
-  return curatedCatalog.filter((p) => {
+  return catalog.filter((p) => {
     if (!p.active) return false;
     if (brand && p.brandSlug !== brand && p.brand.toLowerCase() !== brand) return false;
     if (category && p.categorySlug !== category && p.category.toLowerCase() !== category) return false;
@@ -30,7 +83,8 @@ export async function listProducts(filter: ProductFilter = {}): Promise<Product[
 }
 
 export async function getProduct(slug: string): Promise<Product | null> {
-  return curatedCatalog.find((p) => p.active && p.slug === slug) ?? null;
+  const catalog = await loadCatalog();
+  return catalog.find((p) => p.active && p.slug === slug) ?? null;
 }
 
 export function listBrands(): { slug: string; name: string }[] {

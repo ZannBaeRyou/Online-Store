@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NOIR — Refined Gaming Hardware Store (Portfolio)
 
-## Getting Started
+Monochrome + dark-gold editorial e-commerce demo for flagship gaming hardware (Logitech G, Razer, SteelSeries, ASUS ROG, Wooting, Sony), built with Next.js App Router, TypeScript, Tailwind CSS, GSAP + Lenis, and Supabase.
 
-First, run the development server:
+> **Portfolio Disclaimer:** NOIR is a non-commercial portfolio demonstration. Payments run through a pluggable simulated `DemoProvider` (no real money moves). Product names and studio imagery belong to their respective brands (see `docs/image-credits.md`).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Stack
+- **Frontend & API:** Next.js 16 (App Router, TypeScript, Turbopack), Tailwind CSS, GSAP ScrollTrigger + Lenis
+- **Database, Auth & Storage:** Supabase (Postgres + RLS, Google / Facebook / Phone OTP auth, `product-images` bucket)
+- **Payments:** Pluggable `PaymentProvider` (`src/lib/payments/types.ts`) with HMAC-signed `demoProvider` (`src/lib/payments/demo.ts`); real gateway integration deferred cleanly to one adapter file.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Install & configure env**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill `.env.local` with your Supabase project credentials (`Project Settings -> API`):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (server-only, never expose publicly)
+   - `PAYMENT_WEBHOOK_SECRET` (any long random string)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Apply database schema, RLS & seed data**
+   Open **Supabase -> SQL Editor**, then run in order:
+   1. `supabase/migrations/0001_init.sql`
+   2. `supabase/seed.sql`
 
-## Learn More
+3. **Configure Auth providers (Supabase -> Authentication -> Providers)**
+   - **Google:** Add Google OAuth Client ID/Secret; callback URL is `<SITE_URL>/auth/callback`.
+   - **Facebook:** Add Facebook App ID/Secret. Note: Facebook Login only allows configured **Tester accounts** until Facebook App Review is approved.
+   - **Phone OTP:** Enable Phone provider with Twilio (trial or paid; SMS carries per-message cost). `/api/auth/otp` enforces IP and per-phone rate limits.
 
-To learn more about Next.js, take a look at the following resources:
+4. **Promote an Admin user**
+   After signing up once, promote your account in Supabase SQL Editor:
+   ```sql
+   update public.profiles set role = 'admin' where id = '<YOUR_USER_UUID>';
+   ```
+   Access the console at `/admin`. Non-admins are blocked by both `src/proxy.ts`, API route checks, and Postgres RLS.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. **Run locally**
+   ```bash
+   npm run dev
+   npm test
+   npm run lint
+   npm run build
+   ```

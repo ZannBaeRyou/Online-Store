@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 export default function AddToCartButton({
   productId,
@@ -13,10 +13,12 @@ export default function AddToCartButton({
   stock: number;
 }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const autoTriggered = useRef(false);
   const [status, setStatus] = useState<"idle" | "loading" | "added" | "error">("idle");
   const [message, setMessage] = useState("");
 
-  async function handleAdd() {
+  async function submitAdd() {
     if (stock <= 0) return;
     setStatus("loading");
     setMessage("");
@@ -48,12 +50,45 @@ export default function AddToCartButton({
     }
   }
 
+  useEffect(() => {
+    if (autoTriggered.current || stock <= 0) return;
+    if (searchParams.get("add") !== productId) return;
+    autoTriggered.current = true;
+    router.replace(`/shop/${slug}`, { scroll: false });
+    let cancelled = false;
+    fetch("/api/cart", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ productId, qty: 1 }),
+    })
+      .then(async (res) => {
+        if (cancelled) return;
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          setStatus("added");
+          setMessage("Added to cart.");
+        } else if (res.status !== 401) {
+          setStatus("error");
+          setMessage(data.error ?? "Could not add item to cart.");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setStatus("error");
+          setMessage("Network error. Please try again.");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [productId, router, searchParams, slug, stock]);
+
   return (
     <div className="space-y-3">
       <button
         type="button"
         disabled={stock <= 0 || status === "loading"}
-        onClick={handleAdd}
+        onClick={submitAdd}
         className="w-full rounded-full bg-obsidian px-8 py-4 text-sm font-medium uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-gold disabled:cursor-not-allowed disabled:bg-stone/40"
       >
         {stock <= 0

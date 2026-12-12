@@ -10,7 +10,7 @@ export default function ProductCard({ product }: { product: Product }) {
       href={`/shop/${product.slug}`}
       className="group flex flex-col overflow-hidden rounded-[2rem] bg-charcoal text-white transition-transform duration-500 hover:-translate-y-1.5"
     >
-      <div className="relative flex aspect-[4/5] items-center justify-center bg-[radial-gradient(ellipse_at_50%_35%,#2c2c2c_0%,#111_72%)]">
+      <div className="relative flex aspect-[4/5] items-center justify-center bg-[radial-gradient(ellipse_at_50%_38%,#383838_0%,#111111_74%)]">
         {thumb ? (
           <Image
             src={thumb}

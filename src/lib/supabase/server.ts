@@ -2,10 +2,12 @@ import { createServerClient } from "@supabase/ssr";
 import type { User } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { waitForDynamicIo } from "@/lib/next-io";
 import { isSupabaseConfigured } from "./config";
 
 export async function createSupabaseServerClient() {
   if (!isSupabaseConfigured()) return null;
+  await waitForDynamicIo();
   const cookieStore = await cookies();
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

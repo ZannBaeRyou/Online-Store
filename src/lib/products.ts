@@ -1,4 +1,5 @@
 import { curatedCatalog, type Product } from "./catalog-data";
+import { waitForDynamicIo } from "./next-io";
 import { isSupabaseConfigured } from "./supabase/config";
 import { createSupabasePublicClient } from "./supabase/public";
 
@@ -50,6 +51,7 @@ function mapDbRow(row: DbRow): Product {
 
 async function loadCatalog(): Promise<Product[]> {
   if (!isSupabaseConfigured()) return curatedCatalog;
+  await waitForDynamicIo();
   const supabase = createSupabasePublicClient();
   if (!supabase) return curatedCatalog;
 
@@ -89,6 +91,7 @@ export async function getProduct(slug: string): Promise<Product | null> {
 
 export async function listBrands(): Promise<{ slug: string; name: string }[]> {
   if (isSupabaseConfigured()) {
+    await waitForDynamicIo();
     const supabase = createSupabasePublicClient();
     if (supabase) {
       const { data } = await supabase.from("brands").select("slug, name").order("name");
@@ -104,6 +107,7 @@ export async function listBrands(): Promise<{ slug: string; name: string }[]> {
 
 export async function listCategories(): Promise<{ slug: string; name: string }[]> {
   if (isSupabaseConfigured()) {
+    await waitForDynamicIo();
     const supabase = createSupabasePublicClient();
     if (supabase) {
       const { data } = await supabase.from("categories").select("slug, name").order("name");

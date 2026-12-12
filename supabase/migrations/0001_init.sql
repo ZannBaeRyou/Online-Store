@@ -306,3 +306,15 @@ create policy "Public read product images" on storage.objects for select using (
 create policy "Admin upload product images" on storage.objects for insert with check (bucket_id = 'product-images' and public.is_admin());
 create policy "Admin update product images" on storage.objects for update using (bucket_id = 'product-images' and public.is_admin());
 create policy "Admin delete product images" on storage.objects for delete using (bucket_id = 'product-images' and public.is_admin());
+
+-- Explicit table & schema grants (RLS still enforces row-level and admin-only access)
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.brands, public.categories, public.products to anon, authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.cart_items to authenticated;
+grant select on public.orders, public.order_items to authenticated;
+grant insert, update, delete on public.brands, public.categories, public.products to authenticated;
+grant update on public.orders to authenticated;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+

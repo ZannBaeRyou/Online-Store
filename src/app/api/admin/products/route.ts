@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { requireAdminApi } from "@/lib/admin-auth";
+import { invalidateCatalog } from "@/lib/catalog-cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export async function GET() {
@@ -56,6 +57,7 @@ export async function POST(request: NextRequest) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  invalidateCatalog();
   return NextResponse.json({ ok: true, id: data.id });
 }
 
@@ -80,6 +82,7 @@ export async function PATCH(request: NextRequest) {
 
   const { error } = await supabase.from("products").update(updates).eq("id", id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  invalidateCatalog();
   return NextResponse.json({ ok: true });
 }
 
@@ -95,5 +98,6 @@ export async function DELETE(request: NextRequest) {
 
   const { error } = await supabase.from("products").delete().eq("id", id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  invalidateCatalog();
   return NextResponse.json({ ok: true });
 }

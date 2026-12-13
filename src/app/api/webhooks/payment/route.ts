@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { invalidateCatalog } from "@/lib/catalog-cache";
 import { demoProvider } from "@/lib/payments/demo";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -42,6 +43,7 @@ export async function processPaymentWebhook(raw: unknown) {
     if (!reserved) {
       return NextResponse.json({ error: "Order could not be fulfilled (stock or status)" }, { status: 409 });
     }
+    invalidateCatalog();
     return NextResponse.json({ ok: true, status: "paid" });
   }
 

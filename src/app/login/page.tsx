@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import PageTransition from "@/components/PageTransition";
 import { sanitizeNextPath } from "@/lib/safe-next";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
@@ -18,6 +18,20 @@ function LoginForm() {
   const [otpSent, setOtpSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(urlError ? "Authentication failed. Please try again." : "");
+
+  useEffect(() => {
+    // Clear OAuth loading lock if the user cancels and returns via browser Back (bfcache).
+    const resetBusy = () => setBusy(false);
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") setBusy(false);
+    };
+    window.addEventListener("pageshow", resetBusy);
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      window.removeEventListener("pageshow", resetBusy);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, []);
 
   async function signInOAuth(provider: "google" | "facebook") {
     const supabase = createSupabaseBrowserClient();

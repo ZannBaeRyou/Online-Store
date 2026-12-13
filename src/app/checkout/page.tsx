@@ -38,7 +38,7 @@ async function ProtectedCheckout() {
 export default function CheckoutPage() {
   return (
     <PageTransition>
-      <main className="min-h-screen bg-ivory pb-24 pt-32">
+      <main className="fog-surface min-h-screen bg-ivory pb-24 pt-32">
         <div className="mx-auto max-w-6xl px-6 md:px-14">
           <p className="text-xs uppercase tracking-[0.35em] text-gold">Checkout</p>
           <h1 className="mt-2 mb-10 text-4xl font-medium tracking-tight text-obsidian">

@@ -71,7 +71,7 @@ export default function ShopPage({ searchParams }: { searchParams: SearchParams 
         </div>
       </section>
 
-      <main className="relative -mt-8 rounded-t-[2.5rem] bg-ivory px-6 py-14 md:px-14">
+      <main className="fog-surface relative -mt-8 rounded-t-[2.5rem] bg-ivory px-6 py-14 md:px-14">
         <div className="mx-auto max-w-6xl space-y-10">
           <Suspense fallback={<div className="h-36 rounded-[2rem] bg-black/5" />}>
             <FilterBarSlot />

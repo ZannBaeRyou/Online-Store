@@ -123,7 +123,7 @@ export default function ProductDetailPage({
   return (
     <PageTransition>
       <SmoothScroll />
-      <main className="min-h-screen bg-ivory pb-24 pt-28 md:pt-32">
+      <main className="fog-surface min-h-screen bg-ivory pb-24 pt-28 md:pt-32">
         <Suspense fallback={<div className="mx-auto h-[600px] max-w-6xl animate-pulse rounded-[2.5rem] bg-black/5 px-6" />}>
           <ProductDetailBody params={params} />
         </Suspense>

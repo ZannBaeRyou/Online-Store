@@ -27,7 +27,7 @@ async function CatalogShowcaseSections() {
 
   return (
     <>
-      <section id="brands" className="bg-ivory px-6 pb-24 md:px-14">
+      <section id="brands" className="px-6 pb-24 md:px-14">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-xs uppercase tracking-[0.3em] text-gold">Curated flagships</p>
@@ -54,7 +54,7 @@ async function CatalogShowcaseSections() {
         </div>
       </section>
 
-      <section className="bg-ivory px-6 pb-28 md:px-14">
+      <section className="px-6 pb-28 md:px-14">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 flex items-end justify-between border-t border-black/10 pt-14">
             <div>
@@ -128,20 +128,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative -mt-10 rounded-t-[3rem] bg-ivory px-6 py-28 md:px-14">
-        <div className="mx-auto max-w-5xl">
-          <TextReveal
-            className="text-3xl font-medium leading-snug md:text-5xl"
-            text="We strip away the neon and the noise. What remains is gear that performs, shown with the calm it has earned."
-          />
-        </div>
-      </section>
+      <div className="fog-surface relative -mt-10 rounded-t-[3rem] bg-ivory">
+        <section className="px-6 py-28 md:px-14">
+          <div className="mx-auto max-w-5xl">
+            <TextReveal
+              className="text-3xl font-medium leading-snug md:text-5xl"
+              text="We strip away the neon and the noise. What remains is gear that performs, shown with the calm it has earned."
+            />
+          </div>
+        </section>
 
-      <Suspense fallback={<div className="h-96 bg-ivory" />}>
-        <CatalogShowcaseSections />
-      </Suspense>
+        <Suspense fallback={<div className="h-96" />}>
+          <CatalogShowcaseSections />
+        </Suspense>
 
-      <section id="about" className="bg-ivory px-6 pb-28 md:px-14">
+        <section id="about" className="px-6 pb-28 md:px-14">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12">
           <div className="flex flex-col justify-between rounded-[2rem] bg-obsidian p-8 text-white lg:col-span-7 md:p-10">
             <span className="text-xs uppercase tracking-[0.3em] text-gold">Editorial standard</span>
@@ -165,7 +166,8 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
+        </section>
+      </div>
 
       <footer className="bg-obsidian px-6 py-10 text-center text-xs text-white/45 md:px-14">
         FZN is a portfolio demo by Fauzan — not a real store. Payments are simulated. Product names and images belong to their respective brands.

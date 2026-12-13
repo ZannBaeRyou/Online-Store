@@ -54,7 +54,7 @@ export default function AdminProductsPage() {
   return (
     <>
       <AdminNav active="products" />
-      <main className="min-h-screen bg-ivory px-6 py-14 md:px-14">
+      <main className="fog-surface min-h-screen bg-ivory px-6 py-14 md:px-14">
         <div className="mx-auto max-w-6xl">
           <h1 className="mb-8 text-3xl font-medium tracking-tight text-obsidian">Products</h1>
           <Suspense fallback={<div className="h-64 rounded-[2rem] bg-black/5" />}>

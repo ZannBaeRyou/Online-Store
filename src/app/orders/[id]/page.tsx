@@ -98,7 +98,7 @@ async function OrderDetailBody({ params }: { params: Promise<{ id: string }> }) 
 export default function OrderStatusPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <PageTransition>
-      <main className="min-h-screen bg-ivory pb-24 pt-32">
+      <main className="fog-surface min-h-screen bg-ivory pb-24 pt-32">
         <div className="mx-auto max-w-3xl px-6 md:px-14">
           <Suspense fallback={<div className="h-80 rounded-[2.5rem] bg-black/5" />}>
             <OrderDetailBody params={params} />

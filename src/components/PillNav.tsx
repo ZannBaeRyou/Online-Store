@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getActiveNavKey, type NavKey } from "@/lib/nav-active";
@@ -12,6 +12,19 @@ const links: { key: Exclude<NavKey, "cart">; href: string; label: string; hash?:
   { key: "about", href: "/#about", label: "About", hash: "#about" },
   { key: "account", href: "/account", label: "Account" },
 ];
+
+function PendingGoldBar() {
+  const { pending } = useLinkStatus();
+  if (!pending) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] overflow-hidden rounded-full"
+    >
+      <span className="noir-pending-bar block h-full w-1/3 rounded-full bg-gold" />
+    </span>
+  );
+}
 
 export default function PillNav() {
   const pathname = usePathname();
@@ -62,7 +75,7 @@ export default function PillNav() {
     >
       <nav
         aria-label="Primary navigation"
-        className="flex w-full max-w-3xl items-center justify-between rounded-full border border-white/10 bg-obsidian/85 py-1.5 pl-5 pr-1.5 text-sm text-white shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+        className="relative flex w-full max-w-3xl items-center justify-between rounded-full border border-white/10 bg-obsidian/85 py-1.5 pl-5 pr-1.5 text-sm text-white shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl"
       >
         <Link
           href="/"
@@ -95,6 +108,7 @@ export default function PillNav() {
                 }`}
               >
                 {l.label}
+                <PendingGoldBar />
               </Link>
             );
           })}
@@ -113,13 +127,14 @@ export default function PillNav() {
           <Link
             href="/cart"
             aria-current={isCartActive ? "page" : undefined}
-            className={`rounded-full border px-5 py-2 text-xs font-medium tracking-wide transition-all duration-300 ${
+            className={`relative rounded-full border px-5 py-2 text-xs font-medium tracking-wide transition-all duration-300 ${
               isCartActive
                 ? "border-ivory bg-ivory text-obsidian"
                 : "border-gold/45 bg-white/5 text-white hover:border-gold hover:bg-gold hover:text-white"
             }`}
           >
             Cart
+            <PendingGoldBar />
           </Link>
         </div>
       </nav>

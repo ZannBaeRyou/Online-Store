@@ -71,33 +71,55 @@ export default function SiteFooter() {
             </ul>
           </div>
 
-          {/* Creator & Contact */}
+          {/* Contact Me (Icon Links) */}
           <div className="space-y-4 lg:col-span-3">
-            <h3 className="text-[11px] uppercase tracking-[0.25em] text-gold">
-              Curated by Fauzan · 2026
-            </h3>
-            <div className="space-y-2.5 text-xs">
-              <div>
-                <div className="text-[10px] uppercase tracking-widest text-white/40">Email</div>
-                <a
-                  href="mailto:fauzanayub9b@gmail.com"
-                  className="mt-0.5 inline-block text-white/85 transition-colors hover:text-gold"
+            <h3 className="text-[11px] uppercase tracking-[0.25em] text-gold">Contact me</h3>
+            <div className="flex items-center gap-3">
+              <a
+                href="https://www.instagram.com/fauzanayb19?jplx=cmxwMWNlamI2MTZv"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram @fauzanayb19"
+                title="Instagram · @fauzanayb19"
+                className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-charcoal text-white/85 transition-all hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
                 >
-                  fauzanayub9b@gmail.com
-                </a>
-              </div>
-              <div>
-                <div className="text-[10px] uppercase tracking-widest text-white/40">Instagram</div>
-                <a
-                  href="https://www.instagram.com/fauzanayb19?jplx=cmxwMWNlamI2MTZv"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-0.5 inline-block text-white/85 transition-colors hover:text-gold"
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                href="mailto:fauzanayub9b@gmail.com"
+                aria-label="Email fauzanayub9b@gmail.com"
+                title="Email · fauzanayub9b@gmail.com"
+                className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-charcoal text-white/85 transition-all hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-5 w-5"
+                  aria-hidden="true"
                 >
-                  @fauzanayb19 ↗
-                </a>
-              </div>
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </a>
             </div>
+            <p className="text-xs text-white/45">Curated by Fauzan · 2026</p>
           </div>
         </div>
 

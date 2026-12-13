@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import PageTransition from "@/components/PageTransition";
 import SignOutButton from "@/components/SignOutButton";
+import SiteFooter from "@/components/SiteFooter";
 import {
   formatAccountAddress,
   formatAuthProvider,
@@ -302,9 +303,7 @@ export default function AccountPage() {
       <Suspense fallback={<AccountSkeleton />}>
         <AccountBody />
       </Suspense>
-      <footer className="bg-obsidian px-6 py-10 text-center text-xs text-white/45 md:px-14">
-        FZN is a portfolio demo — not a real store. Payments are simulated.
-      </footer>
+      <SiteFooter />
     </PageTransition>
   );
 }

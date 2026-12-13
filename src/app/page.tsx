@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import HeroPreviewCard from "@/components/HeroPreviewCard";
 import PageTransition from "@/components/PageTransition";
 import ProductCard from "@/components/ProductCard";
+import SiteFooter from "@/components/SiteFooter";
 import SmoothScroll from "@/components/SmoothScroll";
 import TextReveal from "@/components/TextReveal";
 import { listProducts } from "@/lib/products";
@@ -169,9 +170,7 @@ export default function Home() {
         </section>
       </div>
 
-      <footer className="bg-obsidian px-6 py-10 text-center text-xs text-white/45 md:px-14">
-        FZN is a portfolio demo by Fauzan — not a real store. Payments are simulated. Product names and images belong to their respective brands.
-      </footer>
+      <SiteFooter />
     </PageTransition>
   );
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import PageTransition from "@/components/PageTransition";
+import SiteFooter from "@/components/SiteFooter";
 import { formatIDR } from "@/lib/money";
 import { createSupabaseServerClient, requireUser } from "@/lib/supabase/server";
 
@@ -105,6 +106,7 @@ export default function OrderStatusPage({ params }: { params: Promise<{ id: stri
           </Suspense>
         </div>
       </main>
+      <SiteFooter />
     </PageTransition>
   );
 }

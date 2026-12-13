@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import CheckoutForm from "@/components/CheckoutForm";
 import PageTransition from "@/components/PageTransition";
+import SiteFooter from "@/components/SiteFooter";
 import { computeTotals } from "@/lib/cart";
 import { createSupabaseServerClient, requireUser } from "@/lib/supabase/server";
 
@@ -49,6 +50,7 @@ export default function CheckoutPage() {
           </Suspense>
         </div>
       </main>
+      <SiteFooter />
     </PageTransition>
   );
 }

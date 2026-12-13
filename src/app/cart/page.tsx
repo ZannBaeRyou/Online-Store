@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import CartView from "@/components/CartView";
 import PageTransition from "@/components/PageTransition";
+import SiteFooter from "@/components/SiteFooter";
 import { requireUser } from "@/lib/supabase/server";
 
 async function ProtectedCart() {
@@ -20,6 +21,7 @@ export default function CartPage() {
           </Suspense>
         </div>
       </main>
+      <SiteFooter />
     </PageTransition>
   );
 }

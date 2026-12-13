@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import PageTransition from "@/components/PageTransition";
 import ProductCard from "@/components/ProductCard";
 import ShopFilters from "@/components/ShopFilters";
+import SiteFooter from "@/components/SiteFooter";
 import SmoothScroll from "@/components/SmoothScroll";
 import { listBrands, listCategories, listProducts } from "@/lib/products";
 
@@ -83,9 +84,7 @@ export default function ShopPage({ searchParams }: { searchParams: SearchParams 
         </div>
       </main>
 
-      <footer className="bg-obsidian px-6 py-10 text-center text-xs text-white/45 md:px-14">
-        FZN is a portfolio demo — not a real store. Payments are simulated.
-      </footer>
+      <SiteFooter />
     </PageTransition>
   );
 }

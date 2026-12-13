@@ -12,6 +12,47 @@ const PRICE_RANGES = [
   { label: "Above Rp 4M", min: "4000000", max: "" },
 ];
 
+function FilterPillGroup({
+  label,
+  options,
+  activeValue,
+  onSelect,
+}: {
+  label: string;
+  options: Option[];
+  activeValue: string;
+  onSelect: (slug: string) => void;
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="mr-2 text-[11px] uppercase tracking-[0.2em] text-stone">{label}</span>
+      <button
+        type="button"
+        onClick={() => onSelect("")}
+        className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
+          !activeValue ? "bg-obsidian text-ivory" : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
+        }`}
+      >
+        All
+      </button>
+      {options.map((opt) => (
+        <button
+          key={opt.slug}
+          type="button"
+          onClick={() => onSelect(activeValue === opt.slug ? "" : opt.slug)}
+          className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
+            activeValue === opt.slug
+              ? "bg-obsidian text-ivory"
+              : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
+          }`}
+        >
+          {opt.name}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function ShopFilters({
   brands,
   categories,
@@ -27,7 +68,17 @@ export default function ShopFilters({
   const activeCategory = params.get("category") ?? "";
   const activeMin = params.get("minPrice") ?? "";
   const activeMax = params.get("maxPrice") ?? "";
-  const [query, setQuery] = useState(params.get("q") ?? "");
+  const activeQuery = params.get("q") ?? "";
+
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState(activeQuery);
+
+  const activeCount =
+    (activeCategory ? 1 : 0) +
+    (activeBrand ? 1 : 0) +
+    (activeMin || activeMax ? 1 : 0);
+
+  const hasAnyFilter = activeCount > 0 || Boolean(activeQuery);
 
   function pushParams(updates: Record<string, string>) {
     const next = new URLSearchParams(params.toString());
@@ -47,9 +98,9 @@ export default function ShopFilters({
   }
 
   return (
-    <div className="space-y-6 rounded-[2rem] border border-black/10 bg-white/70 p-6 backdrop-blur-sm">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <form onSubmit={handleSearchSubmit} className="flex flex-1 gap-2">
+    <div className="rounded-[2rem] border border-black/10 bg-white/75 p-4 backdrop-blur-sm md:p-5">
+      <div className="flex flex-wrap items-center gap-2.5">
+        <form onSubmit={handleSearchSubmit} className="flex min-w-[200px] flex-1 gap-2">
           <input
             type="search"
             value={query}
@@ -66,91 +117,80 @@ export default function ShopFilters({
           </button>
         </form>
 
-        {(activeBrand || activeCategory || activeMin || activeMax || params.get("q")) && (
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className={`flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-medium uppercase tracking-widest transition-colors ${
+            open
+              ? "border-obsidian bg-obsidian text-ivory"
+              : "border-black/15 bg-ivory text-obsidian hover:border-gold"
+          }`}
+        >
+          <span>Filters</span>
+          {activeCount > 0 && (
+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] text-white">
+              {activeCount}
+            </span>
+          )}
+          <span className="text-[10px] opacity-70">{open ? "▴" : "▾"}</span>
+        </button>
+
+        {hasAnyFilter && (
           <button
             type="button"
             onClick={() => {
               setQuery("");
               startTransition(() => router.push("/shop", { scroll: false }));
             }}
-            className="text-xs uppercase tracking-widest text-stone underline-offset-4 hover:text-obsidian hover:underline"
+            className="px-2 text-xs uppercase tracking-widest text-stone underline-offset-4 hover:text-obsidian hover:underline"
           >
-            Reset filters
+            Reset
           </button>
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-2 text-[11px] uppercase tracking-[0.2em] text-stone">Category</span>
-        <button
-          type="button"
-          onClick={() => pushParams({ category: "" })}
-          className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
-            !activeCategory ? "bg-obsidian text-ivory" : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
-          }`}
-        >
-          All
-        </button>
-        {categories.map((c) => (
-          <button
-            key={c.slug}
-            type="button"
-            onClick={() => pushParams({ category: activeCategory === c.slug ? "" : c.slug })}
-            className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
-              activeCategory === c.slug
-                ? "bg-obsidian text-ivory"
-                : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
-            }`}
-          >
-            {c.name}
-          </button>
-        ))}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-2 text-[11px] uppercase tracking-[0.2em] text-stone">Brand</span>
-        <button
-          type="button"
-          onClick={() => pushParams({ brand: "" })}
-          className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
-            !activeBrand ? "bg-obsidian text-ivory" : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
-          }`}
-        >
-          All
-        </button>
-        {brands.map((b) => (
-          <button
-            key={b.slug}
-            type="button"
-            onClick={() => pushParams({ brand: activeBrand === b.slug ? "" : b.slug })}
-            className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
-              activeBrand === b.slug
-                ? "bg-obsidian text-ivory"
-                : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
-            }`}
-          >
-            {b.name}
-          </button>
-        ))}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-2 text-[11px] uppercase tracking-[0.2em] text-stone">Price</span>
-        {PRICE_RANGES.map((r) => {
-          const isActive = activeMin === r.min && activeMax === r.max;
-          return (
-            <button
-              key={r.label}
-              type="button"
-              onClick={() => pushParams({ minPrice: r.min, maxPrice: r.max })}
-              className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
-                isActive ? "bg-gold text-white" : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
-              }`}
-            >
-              {r.label}
-            </button>
-          );
-        })}
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="mt-4 space-y-4 border-t border-black/10 pt-5">
+            <FilterPillGroup
+              label="Category"
+              options={categories}
+              activeValue={activeCategory}
+              onSelect={(v) => pushParams({ category: v })}
+            />
+            <FilterPillGroup
+              label="Brand"
+              options={brands}
+              activeValue={activeBrand}
+              onSelect={(v) => pushParams({ brand: v })}
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-2 text-[11px] uppercase tracking-[0.2em] text-stone">Price</span>
+              {PRICE_RANGES.map((r) => {
+                const isActive = activeMin === r.min && activeMax === r.max;
+                return (
+                  <button
+                    key={r.label}
+                    type="button"
+                    onClick={() => pushParams({ minPrice: r.min, maxPrice: r.max })}
+                    className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
+                      isActive
+                        ? "bg-gold text-white"
+                        : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
+                    }`}
+                  >
+                    {r.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

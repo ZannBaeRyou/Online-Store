@@ -19,7 +19,7 @@ function PendingGoldBar() {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] overflow-hidden rounded-full"
+      className="pointer-events-none absolute inset-x-3 bottom-0.5 h-[2px] overflow-hidden rounded-full"
     >
       <span className="noir-pending-bar block h-full w-1/3 rounded-full bg-gold" />
     </span>
@@ -33,11 +33,17 @@ export default function PillNav() {
   const trackRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
   const itemRefs = useRef<Partial<Record<NavKey, HTMLAnchorElement | null>>>({});
+  const wasVisibleRef = useRef(false);
 
   useEffect(() => {
-    const onHash = () => setHash(window.location.hash);
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    const syncHash = () => setHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    window.addEventListener("popstate", syncHash);
+    return () => {
+      window.removeEventListener("hashchange", syncHash);
+      window.removeEventListener("popstate", syncHash);
+    };
   }, []);
 
   const activeKey = getActiveNavKey(pathname, pathname === "/" ? hash : "");
@@ -50,9 +56,23 @@ export default function PillNav() {
     const positionPill = () => {
       const target = activeKey && activeKey !== "cart" ? itemRefs.current[activeKey] : null;
       if (!target) {
+        wasVisibleRef.current = false;
         pill.style.opacity = "0";
         return;
       }
+
+      if (!wasVisibleRef.current) {
+        // Snap into place before fading in so initial load or Cart -> nav never slides from Home (0px).
+        pill.style.transition = "none";
+        pill.style.width = `${target.offsetWidth}px`;
+        pill.style.transform = `translateX(${target.offsetLeft}px)`;
+        void pill.offsetWidth;
+        pill.style.transition = "";
+        pill.style.opacity = "1";
+        wasVisibleRef.current = true;
+        return;
+      }
+
       pill.style.opacity = "1";
       pill.style.width = `${target.offsetWidth}px`;
       pill.style.transform = `translateX(${target.offsetLeft}px)`;
@@ -67,6 +87,14 @@ export default function PillNav() {
   if (pathname.startsWith("/admin")) return null;
 
   const isCartActive = activeKey === "cart";
+
+  function handleNavClick(l: (typeof links)[number]) {
+    // Only update hash when staying on or navigating to a "/" target;
+    // never wipe #brands/#about before leaving "/" or the pill jumps to Home mid-navigation.
+    if (l.href === "/" || l.hash) {
+      setHash(l.hash ?? "");
+    }
+  }
 
   return (
     <header
@@ -102,7 +130,7 @@ export default function PillNav() {
                 }}
                 href={l.href}
                 aria-current={isActive ? "page" : undefined}
-                onClick={() => setHash(l.hash ?? "")}
+                onClick={() => handleNavClick(l)}
                 className={`relative z-10 rounded-full px-4 py-1.5 text-xs font-medium tracking-wide transition-colors duration-300 ${
                   isActive ? "text-obsidian" : "text-white/70 hover:text-white"
                 }`}
@@ -150,7 +178,7 @@ export default function PillNav() {
                     href={l.href}
                     aria-current={isActive ? "page" : undefined}
                     onClick={() => {
-                      setHash(l.hash ?? "");
+                      handleNavClick(l);
                       setOpen(false);
                     }}
                     className={`block rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${

@@ -12,7 +12,7 @@ export default function AdminNav({ active }: { active: "overview" | "products" |
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-6">
           <Link href="/" className="text-sm font-semibold tracking-[0.25em]">
-            NOIR<span className="text-gold">.</span>
+            FZN<span className="text-gold">.</span>
           </Link>
           <span className="rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-gold">
             Admin Console

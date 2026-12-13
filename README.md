@@ -1,8 +1,8 @@
-# NOIR — Refined Gaming Hardware Store (Portfolio)
+# FZN — Refined Gaming Hardware Store (Portfolio)
 
 Monochrome + dark-gold editorial e-commerce demo for flagship gaming hardware (Logitech G, Razer, SteelSeries, ASUS ROG, Wooting, Sony), built with Next.js App Router, TypeScript, Tailwind CSS, GSAP + Lenis, and Supabase.
 
-> **Portfolio Disclaimer:** NOIR is a non-commercial portfolio demonstration. Payments run through a pluggable simulated `DemoProvider` (no real money moves). Product names and studio imagery belong to their respective brands (see `docs/image-credits.md`).
+> **Portfolio Disclaimer:** FZN is a non-commercial portfolio demonstration by Fauzan. Payments run through a pluggable simulated `DemoProvider` (no real money moves). Product names and studio imagery belong to their respective brands (see `docs/image-credits.md`).
 
 ## Stack
 - **Frontend & API:** Next.js 16 (App Router, TypeScript, Turbopack), Tailwind CSS, GSAP ScrollTrigger + Lenis

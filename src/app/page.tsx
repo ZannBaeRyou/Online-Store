@@ -35,7 +35,7 @@ async function CatalogShowcaseSections() {
               Built for focus from the first click.
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-stone">
-              Every mouse, keyboard, headset, and OLED display in NOIR is selected for material honesty,
+              Every mouse, keyboard, headset, and OLED display in FZN is selected for material honesty,
               acoustic restraint, and tournament-grade hardware.
             </p>
             <Link
@@ -120,7 +120,7 @@ export default function Home() {
 
         <div className="relative z-10 mt-14 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <div className="select-none text-[21vw] font-semibold leading-[0.85] tracking-tighter text-white/[0.06] lg:text-[14vw]">
-            NOIR
+            FZN
           </div>
           <Suspense fallback={<div className="h-36 w-full max-w-xs rounded-3xl bg-charcoal/60" />}>
             <HeroPreviewSlot />
@@ -151,8 +151,8 @@ export default function Home() {
               </p>
             </div>
             <div className="flex items-center justify-between border-t border-white/10 pt-5 text-xs text-white/50">
-              <span>NOIR Curatorial Desk</span>
-              <span>Portfolio Concept · 2026</span>
+              <span>FZN Curatorial Desk</span>
+              <span>Curated by Fauzan · 2026</span>
             </div>
           </div>
 
@@ -168,7 +168,7 @@ export default function Home() {
       </section>
 
       <footer className="bg-obsidian px-6 py-10 text-center text-xs text-white/45 md:px-14">
-        NOIR is a portfolio demo — not a real store. Payments are simulated. Product names and images belong to their respective brands.
+        FZN is a portfolio demo by Fauzan — not a real store. Payments are simulated. Product names and images belong to their respective brands.
       </footer>
     </PageTransition>
   );

@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NOIR — Premium Gaming Gear",
-  description: "Portfolio demo: a refined, monochrome gaming gear store.",
+  title: "FZN — Premium Gaming Gear",
+  description: "Portfolio demo by Fauzan: a refined, monochrome gaming gear store.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

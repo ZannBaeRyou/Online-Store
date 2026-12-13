@@ -71,7 +71,7 @@ function LoginForm() {
   return (
     <div className="mx-auto w-full max-w-md rounded-[2.5rem] border border-white/10 bg-charcoal p-8 text-white shadow-2xl md:p-10">
       <p className="text-xs uppercase tracking-[0.35em] text-gold">Member access</p>
-      <h1 className="mt-3 text-3xl font-medium tracking-tight">Sign in to NOIR</h1>
+      <h1 className="mt-3 text-3xl font-medium tracking-tight">Sign in to FZN</h1>
       <p className="mt-2 text-sm text-white/60">
         Create or access your account to reserve gear in your cart and track orders.
       </p>

@@ -110,7 +110,7 @@ export default function PillNav() {
           onClick={() => setHash("")}
           className="font-semibold tracking-[0.25em]"
         >
-          NOIR<span className="text-gold">.</span>
+          FZN<span className="text-gold">.</span>
         </Link>
 
         <div ref={trackRef} className="relative hidden items-center gap-1 rounded-full p-1 md:flex">

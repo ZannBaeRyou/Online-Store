@@ -129,7 +129,7 @@ export default function ProductDetailPage({
         </Suspense>
       </main>
       <footer className="bg-obsidian px-6 py-10 text-center text-xs text-white/45 md:px-14">
-        NOIR is a portfolio demo — not a real store. Payments are simulated.
+        FZN is a portfolio demo — not a real store. Payments are simulated.
       </footer>
     </PageTransition>
   );

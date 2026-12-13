@@ -19,7 +19,7 @@ async function AccountBody() {
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-gold">Member account</p>
           <h1 className="mt-2 text-3xl font-medium tracking-tight text-obsidian">
-            {profile?.full_name || user.email || user.phone || "NOIR Member"}
+            {profile?.full_name || user.email || user.phone || "FZN Member"}
           </h1>
           <p className="mt-1 text-sm text-stone">{user.email ?? profile?.phone ?? user.id}</p>
         </div>

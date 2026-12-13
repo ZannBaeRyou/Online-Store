@@ -19,8 +19,6 @@ const storeLinks = [
   { href: "/cart", label: "Shopping Bag" },
 ];
 
-const stackTags = ["Next.js 16", "TypeScript", "Tailwind 4", "Supabase"];
-
 export default function SiteFooter() {
   return (
     <footer className="border-t border-white/10 bg-obsidian px-6 pb-10 pt-16 text-white md:px-14">
@@ -99,16 +97,6 @@ export default function SiteFooter() {
                   @fauzanayb19 ↗
                 </a>
               </div>
-            </div>
-            <div className="flex flex-wrap gap-1.5 pt-2">
-              {stackTags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-white/10 bg-charcoal px-2.5 py-0.5 font-mono text-[10px] text-white/55"
-                >
-                  {tag}
-                </span>
-              ))}
             </div>
           </div>
         </div>

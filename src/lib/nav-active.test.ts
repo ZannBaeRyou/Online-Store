@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getActiveNavKey } from "./nav-active";
+import { getActiveAdminKey, getActiveNavKey } from "./nav-active";
 
 describe("getActiveNavKey", () => {
   it("matches home and home hash sections", () => {
@@ -29,5 +29,14 @@ describe("getActiveNavKey", () => {
   it("returns null on admin routes", () => {
     expect(getActiveNavKey("/admin")).toBeNull();
     expect(getActiveNavKey("/admin/products")).toBeNull();
+  });
+});
+
+describe("getActiveAdminKey", () => {
+  it("matches admin overview, products, and orders routes", () => {
+    expect(getActiveAdminKey("/admin")).toBe("overview");
+    expect(getActiveAdminKey("/admin/products")).toBe("products");
+    expect(getActiveAdminKey("/admin/orders")).toBe("orders");
+    expect(getActiveAdminKey("/shop")).toBeNull();
   });
 });

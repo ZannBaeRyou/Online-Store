@@ -47,16 +47,19 @@ body {
   pointer-events: none;
 }
 
-::view-transition-group(pill-nav) {
+::view-transition-group(pill-nav),
+::view-transition-group(admin-nav) {
   animation: none;
   z-index: 100;
 }
 
-::view-transition-old(pill-nav) {
+::view-transition-old(pill-nav),
+::view-transition-old(admin-nav) {
   display: none;
 }
 
-::view-transition-new(pill-nav) {
+::view-transition-new(pill-nav),
+::view-transition-new(admin-nav) {
   animation: none;
 }
 

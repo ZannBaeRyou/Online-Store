@@ -19,3 +19,12 @@ export function getActiveNavKey(pathname: string, hash = ""): NavKey | null {
   }
   return null;
 }
+
+export type AdminNavKey = "overview" | "products" | "orders";
+
+export function getActiveAdminKey(pathname: string): AdminNavKey | null {
+  if (pathname === "/admin") return "overview";
+  if (pathname.startsWith("/admin/products")) return "products";
+  if (pathname.startsWith("/admin/orders")) return "orders";
+  return null;
+}

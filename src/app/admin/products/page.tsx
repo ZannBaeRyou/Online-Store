@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import AdminNav from "@/components/AdminNav";
 import AdminProductsClient from "@/components/AdminProductsClient";
+import PageTransition from "@/components/PageTransition";
+import SmoothScroll from "@/components/SmoothScroll";
 import { createSupabaseServerClient, getUser, isAdminUser } from "@/lib/supabase/server";
 
 async function AdminProductsBody() {
@@ -52,8 +53,8 @@ async function AdminProductsBody() {
 
 export default function AdminProductsPage() {
   return (
-    <>
-      <AdminNav active="products" />
+    <PageTransition>
+      <SmoothScroll />
       <main className="fog-surface min-h-screen bg-ivory px-6 py-14 md:px-14">
         <div className="mx-auto max-w-6xl">
           <h1 className="mb-8 text-3xl font-medium tracking-tight text-obsidian">Products</h1>
@@ -62,6 +63,6 @@ export default function AdminProductsPage() {
           </Suspense>
         </div>
       </main>
-    </>
+    </PageTransition>
   );
 }

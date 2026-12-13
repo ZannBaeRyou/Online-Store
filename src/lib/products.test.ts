@@ -33,4 +33,18 @@ describe("products data layer", () => {
     const missing = await getProduct("non-existent-gear-999");
     expect(missing).toBeNull();
   });
+
+  it("includes expanded categories (microphone, iem) and new brands", async () => {
+    const all = await listProducts({});
+    expect(all.length).toBeGreaterThanOrEqual(48);
+
+    const mics = await listProducts({ category: "microphone" });
+    expect(mics.length).toBeGreaterThanOrEqual(5);
+
+    const iems = await listProducts({ category: "iem" });
+    expect(iems.length).toBeGreaterThanOrEqual(5);
+
+    const zowie = await listProducts({ brand: "zowie" });
+    expect(zowie.length).toBeGreaterThanOrEqual(3);
+  });
 });

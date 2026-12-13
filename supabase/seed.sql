@@ -1,4 +1,4 @@
--- Seed brands, categories, and 18 curated products for NOIR
+-- Seed brands, categories, and 48 curated products for FZN
 
 insert into public.brands (slug, name) values
   ('logitech-g', 'Logitech G'),
@@ -6,7 +6,10 @@ insert into public.brands (slug, name) values
   ('steelseries', 'SteelSeries'),
   ('asus-rog', 'ASUS ROG'),
   ('wooting', 'Wooting'),
-  ('sony', 'Sony')
+  ('sony', 'Sony'),
+  ('corsair', 'Corsair'),
+  ('zowie', 'BenQ ZOWIE'),
+  ('elgato', 'Elgato')
 on conflict (slug) do update set name = excluded.name;
 
 insert into public.categories (slug, name) values
@@ -15,7 +18,9 @@ insert into public.categories (slug, name) values
   ('headset', 'Headset'),
   ('monitor', 'Monitor'),
   ('mousepad', 'Mousepad'),
-  ('controller', 'Controller')
+  ('controller', 'Controller'),
+  ('microphone', 'Microphone'),
+  ('iem', 'IEM')
 on conflict (slug) do update set name = excluded.name;
 
 insert into public.products (slug, name, brand_id, category_id, price_idr, stock, images, specs, tagline, featured, active)
@@ -144,7 +149,217 @@ values
    (select id from public.categories where slug='controller'),
    3399000, 8, ARRAY['/products/sony-dualsense-edge.png'],
    '{"Sticks":"Replaceable Stick Modules","Triggers":"Adjustable Stop Sliders","Paddles":"2 Interchangeable Back Sets"}'::jsonb,
-   'Modular pro control, refined.', false, true)
+   'Modular pro control, refined.', false, true),
+
+  ('logitech-yeti-gx', 'Yeti GX Dynamic',
+   (select id from public.brands where slug='logitech-g'),
+   (select id from public.categories where slug='microphone'),
+   2399000, 11, ARRAY['/products/logitech-yeti-gx.png'],
+   '{"Capsule":"Supercardioid Dynamic","Connection":"USB-C Plug & Play","Resolution":"24-bit / 96 kHz","Mount":"Integrated Desk Stand"}'::jsonb,
+   'Broadcast dynamic warmth, zero room noise.', false, true),
+
+  ('razer-seiren-v3-chroma', 'Seiren V3 Chroma',
+   (select id from public.brands where slug='razer'),
+   (select id from public.categories where slug='microphone'),
+   2199000, 10, ARRAY['/products/razer-seiren-v3-chroma.png'],
+   '{"Capsule":"Supercardioid Condenser","SampleRate":"96 kHz / 24-bit","Control":"Multi-Function Tap-to-Mute","Connection":"USB-C"}'::jsonb,
+   'Studio condenser with instant tap-to-mute.', false, true),
+
+  ('razer-seiren-v3-mini', 'Seiren V3 Mini',
+   (select id from public.brands where slug='razer'),
+   (select id from public.categories where slug='microphone'),
+   949000, 18, ARRAY['/products/razer-seiren-v3-mini.png'],
+   '{"Capsule":"14mm Condenser","Pattern":"Supercardioid","SampleRate":"96 kHz / 24-bit","ShockMount":"Built-in Tilt Stand"}'::jsonb,
+   'Compact vocal clarity for clean desks.', false, true),
+
+  ('steelseries-alias-pro', 'Alias Pro XLR + Mixer',
+   (select id from public.brands where slug='steelseries'),
+   (select id from public.categories where slug='microphone'),
+   5499000, 5, ARRAY['/products/steelseries-alias-pro.webp'],
+   '{"Capsule":"1-inch Condenser (3x Larger)","Interface":"Dual-PC XLR Stream Mixer","PhantomPower":"48V Built-In","Monitoring":"Zero-Latency Headphone Out"}'::jsonb,
+   'Broadcast condenser paired with XLR control.', false, true),
+
+  ('elgato-wave-3', 'Wave:3 Studio USB',
+   (select id from public.brands where slug='elgato'),
+   (select id from public.categories where slug='microphone'),
+   2699000, 12, ARRAY['/products/elgato-wave-3.png'],
+   '{"Capsule":"Cardioid Condenser (Lewitt)","Protection":"Clipguard Anti-Distortion","Resolution":"24-bit / 96 kHz","Control":"Capacitive Mute + Gain Dial"}'::jsonb,
+   'Clipguard headroom for effortless vocals.', true, true),
+
+  ('razer-moray', 'Moray In-Ear Monitor',
+   (select id from public.brands where slug='razer'),
+   (select id from public.categories where slug='iem'),
+   2199000, 9, ARRAY['/products/razer-moray.webp'],
+   '{"Drivers":"Hybrid Dual-Driver (BA + Dynamic)","Isolation":"THX Certified Acoustic Seal","Cable":"Braided Over-Ear MMCX","Weight":"Lightweight Low-Profile"}'::jsonb,
+   'All-day ergonomic IEM isolation.', false, true),
+
+  ('steelseries-arctis-gamebuds', 'Arctis GameBuds Wireless',
+   (select id from public.brands where slug='steelseries'),
+   (select id from public.categories where slug='iem'),
+   2799000, 14, ARRAY['/products/steelseries-arctis-gamebuds.webp'],
+   '{"Connectivity":"2.4GHz USB-C + Bluetooth 5.3","ANC":"Active Noise Cancellation","Battery":"10h + 30h Qi Case","WaterResistance":"IP55"}'::jsonb,
+   'Ultra-low-latency earbuds built for matches.', false, true),
+
+  ('steelseries-tusq', 'Tusq Mobile In-Ear',
+   (select id from public.brands where slug='steelseries'),
+   (select id from public.categories where slug='iem'),
+   699000, 16, ARRAY['/products/steelseries-tusq.webp'],
+   '{"Drivers":"Dynamic Composite Drivers","Mic":"Dual Detachable Boom + Inline","Connector":"3.5mm Analog","Fit":"Ergonomic Around-Ear Suspension"}'::jsonb,
+   'Detachable boom clarity in pocket size.', false, true),
+
+  ('asus-rog-cetra-speednova', 'ROG Cetra SpeedNova',
+   (select id from public.brands where slug='asus-rog'),
+   (select id from public.categories where slug='iem'),
+   3199000, 8, ARRAY['/products/asus-rog-cetra-speednova.png'],
+   '{"Wireless":"ROG SpeedNova 2.4GHz + BT","Audio":"24-bit / 96 kHz Hi-Res + ANC","Mic":"Bone-Conduction AI Sensors","Battery":"Up to 46 hours"}'::jsonb,
+   'Lossless 2.4GHz in-ear precision.', false, true),
+
+  ('sony-inzone-buds', 'INZONE Buds WF-G700N',
+   (select id from public.brands where slug='sony'),
+   (select id from public.categories where slug='iem'),
+   2999000, 10, ARRAY['/products/sony-inzone-buds.webp'],
+   '{"Drivers":"8.4mm Dynamic Driver X","Latency":"Under 30ms USB-C Dongle","ANC":"Dual-Sensor Noise Cancelling","Battery":"12 hours single charge"}'::jsonb,
+   '12-hour spatial sound with zero ear fatigue.', false, true),
+
+  ('logitech-g502-x-plus', 'G502 X PLUS LIGHTSPEED',
+   (select id from public.brands where slug='logitech-g'),
+   (select id from public.categories where slug='mouse'),
+   2499000, 13, ARRAY['/products/logitech-g502-x-plus.png'],
+   '{"Sensor":"HERO 25K","Switches":"LIGHTFORCE Hybrid Optical-Mechanical","Scroll":"Dual-Mode Hyperfast / Ratchet","Weight":"106g"}'::jsonb,
+   'Iconic sculpted control with optical speed.', false, true),
+
+  ('logitech-g-pro-x-superlight-2-dex', 'G PRO X SUPERLIGHT 2 DEX',
+   (select id from public.brands where slug='logitech-g'),
+   (select id from public.categories where slug='mouse'),
+   2599000, 9, ARRAY['/products/logitech-superlight-2-dex.png'],
+   '{"Weight":"60g Asymmetric","Sensor":"HERO 2 (44,000 DPI)","Polling":"8000 Hz Wireless","Battery":"95 hours"}'::jsonb,
+   'Asymmetric championship ergonomics at 60g.', false, true),
+
+  ('razer-deathadder-v3-pro', 'DeathAdder V3 Pro',
+   (select id from public.brands where slug='razer'),
+   (select id from public.categories where slug='mouse'),
+   2499000, 15, ARRAY['/products/razer-deathadder-v3-pro.png'],
+   '{"Weight":"63g Ergonomic","Sensor":"Focus Pro 30K Optical","Switches":"Optical Gen-3","Battery":"90 hours"}'::jsonb,
+   'Sculpted ergonomic icon, stripped to 63g.', false, true),
+
+  ('corsair-m75-air', 'M75 AIR Wireless',
+   (select id from public.brands where slug='corsair'),
+   (select id from public.categories where slug='mouse'),
+   2299000, 11, ARRAY['/products/corsair-m75-air.webp'],
+   '{"Weight":"60g Symmetrical","Sensor":"MARKSMAN 26K DPI","Connectivity":"SLIPSTREAM Wireless / BT","Battery":"100 hours"}'::jsonb,
+   'Minimalist 60g frame with pure focus.', false, true),
+
+  ('zowie-u2', 'ZOWIE U2 Wireless',
+   (select id from public.brands where slug='zowie'),
+   (select id from public.categories where slug='mouse'),
+   2199000, 10, ARRAY['/products/zowie-u2.png'],
+   '{"Weight":"60g Claw-Grip","Sensor":"3395 Optical","Receiver":"Enhanced Signal Base","Drivers":"Driverless Plug & Play"}'::jsonb,
+   'Curved inward waist tuned for claw flicks.', false, true),
+
+  ('zowie-ec2-cw', 'ZOWIE EC2-CW Wireless',
+   (select id from public.brands where slug='zowie'),
+   (select id from public.categories where slug='mouse'),
+   2299000, 8, ARRAY['/products/zowie-ec2-cw.png'],
+   '{"Shape":"Asymmetric Ergonomic Medium","Receiver":"Charging Dock + Enhanced Receiver","Weight":"77g","Battery":"70 hours"}'::jsonb,
+   'The LAN-proven ergonomic benchmark, wireless.', false, true),
+
+  ('logitech-pro-x-tkl-rapid', 'PRO X TKL RAPID',
+   (select id from public.brands where slug='logitech-g'),
+   (select id from public.categories where slug='keyboard'),
+   2899000, 12, ARRAY['/products/logitech-pro-x-tkl-rapid.png'],
+   '{"Layout":"Tenkeyless Wired","Switches":"Magnetic Analog Rapid Trigger","Actuation":"0.1 - 4.0 mm","Keycaps":"Dual-Shot PBT"}'::jsonb,
+   'Tournament TKL with instant magnetic reset.', false, true),
+
+  ('razer-blackwidow-v4-75', 'BlackWidow V4 75%',
+   (select id from public.brands where slug='razer'),
+   (select id from public.categories where slug='keyboard'),
+   3199000, 9, ARRAY['/products/razer-blackwidow-v4-75.png'],
+   '{"Layout":"75% Hot-Swappable","Mount":"Gasket-Mounted FR4 Plate","Switches":"Razer Orange Tactile Gen-3","Chassis":"5052 Aluminum Alloy"}'::jsonb,
+   'Enthusiast hot-swap acoustics in 75%.', false, true),
+
+  ('corsair-k70-max', 'K70 MAX Magnetic',
+   (select id from public.brands where slug='corsair'),
+   (select id from public.categories where slug='keyboard'),
+   3799000, 7, ARRAY['/products/corsair-k70-max.webp'],
+   '{"Switches":"CORSAIR MGX Magnetic","Actuation":"0.4 - 3.6 mm Dual-Point","Polling":"8000 Hz AXON Hyper-Processing","Dampening":"Dual-Layer Sound Foam"}'::jsonb,
+   'Adjustable magnetic switches at 8000 Hz.', false, true),
+
+  ('wooting-60he-plus', 'Wooting 60HE+',
+   (select id from public.brands where slug='wooting'),
+   (select id from public.categories where slug='keyboard'),
+   3199000, 6, ARRAY['/products/wooting-60he-plus.webp'],
+   '{"Layout":"60% Screw-in Stabilizer Plate","Switches":"Lekker L60 Linear Hall Effect","Polling":"1000 Hz Tachyon Mode","Actuation":"0.1 - 4.0 mm Rapid Trigger"}'::jsonb,
+   '60% competitive standard with screw-in stabs.', false, true),
+
+  ('logitech-astro-a50-x', 'ASTRO A50 X LIGHTSPEED',
+   (select id from public.brands where slug='logitech-g'),
+   (select id from public.categories where slug='headset'),
+   5999000, 5, ARRAY['/products/logitech-astro-a50-x.png'],
+   '{"Drivers":"PRO-G GRAPHENE 40mm","Switching":"PLAYSYNC 3-System HDMI 2.1","Audio":"24-bit LIGHTSPEED","Dock":"Magnetic Base Station"}'::jsonb,
+   'Graphene audio across PC, PS5, and Xbox.', false, true),
+
+  ('razer-kraken-v4-pro', 'Kraken V4 Pro',
+   (select id from public.brands where slug='razer'),
+   (select id from public.categories where slug='headset'),
+   6499000, 4, ARRAY['/products/razer-kraken-v4-pro.png'],
+   '{"Drivers":"TriForce Bio-Cellulose 40mm","Haptics":"Sensa HD Haptics","Hub":"OLED Control Hub","Connectivity":"HyperSpeed / BT / USB / 3.5mm"}'::jsonb,
+   'OLED control hub meets tactile Sensa audio.', false, true),
+
+  ('corsair-hs80-max', 'HS80 MAX Wireless',
+   (select id from public.brands where slug='corsair'),
+   (select id from public.categories where slug='headset'),
+   2999000, 11, ARRAY['/products/corsair-hs80-max.webp'],
+   '{"Drivers":"50mm Neodymium","Spatial":"Dolby Atmos","Battery":"Up to 65 hours (2.4GHz)","Mic":"Broadcast-Grade Omni-Directional"}'::jsonb,
+   'Floating headband comfort with Sonarworks tuning.', false, true),
+
+  ('sony-inzone-h9', 'INZONE H9 Wireless',
+   (select id from public.brands where slug='sony'),
+   (select id from public.categories where slug='headset'),
+   4199000, 7, ARRAY['/products/sony-inzone-h9.webp'],
+   '{"Spatial":"360 Spatial Sound for Gaming","ANC":"Dual Noise Sensor Technology","Battery":"32 hours","Pads":"Soft-Fit Synthetic Leather"}'::jsonb,
+   'Sony 1000X noise cancelling tuned for gaming.', false, true),
+
+  ('asus-rog-pg32ucdm', 'ROG Swift OLED PG32UCDM',
+   (select id from public.brands where slug='asus-rog'),
+   (select id from public.categories where slug='monitor'),
+   22999000, 3, ARRAY['/products/asus-rog-pg32ucdm.png'],
+   '{"Panel":"31.5-inch 4K QD-OLED","Refresh":"240Hz","Response":"0.03ms GTG","Connectivity":"HDMI 2.1 + USB-C 90W PD"}'::jsonb,
+   '4K QD-OLED clarity at 240Hz without compromise.', true, true),
+
+  ('corsair-xeneon-27qhd240', 'XENEON 27QHD240 OLED',
+   (select id from public.brands where slug='corsair'),
+   (select id from public.categories where slug='monitor'),
+   14499000, 4, ARRAY['/products/corsair-xeneon-27qhd240.webp'],
+   '{"Panel":"27-inch QHD LG OLED","Refresh":"240Hz","Response":"0.03ms GTG","BurnIn":"3-Year Zero Burn-In Warranty"}'::jsonb,
+   'Micro-bezel 240Hz OLED with matte coating.', false, true),
+
+  ('zowie-xl2586x', 'ZOWIE XL2586X 540Hz',
+   (select id from public.brands where slug='zowie'),
+   (select id from public.categories where slug='monitor'),
+   16999000, 4, ARRAY['/products/zowie-xl2586x.png'],
+   '{"Panel":"24.1-inch Fast TN","Refresh":"540Hz","Clarity":"DyAc 2 Dual-Backlight","Stand":"Precision Industrial Bearing"}'::jsonb,
+   '540Hz motion clarity for pro FPS arenas.', false, true),
+
+  ('corsair-mm350-pro', 'MM350 PRO Extended XL',
+   (select id from public.brands where slug='corsair'),
+   (select id from public.categories where slug='mousepad'),
+   599000, 22, ARRAY['/products/corsair-mm350-pro.webp'],
+   '{"Dimensions":"930 x 400 x 4 mm","Surface":"Spill-Proof Micro-Weave","Edges":"360-Degree Anti-Fray Stitch"}'::jsonb,
+   'Spill-proof expanse across keyboard and mouse.', false, true),
+
+  ('zowie-g-sr-ii', 'ZOWIE G-SR II',
+   (select id from public.brands where slug='zowie'),
+   (select id from public.categories where slug='mousepad'),
+   649000, 19, ARRAY['/products/zowie-g-sr-ii.png'],
+   '{"Dimensions":"470 x 390 x 3.5 mm","Surface":"Humidity-Resistant Tight Weave","Control":"High Stopping Power Matte Cloth"}'::jsonb,
+   'Humidity-resistant stopping power for precision aim.', false, true),
+
+  ('razer-kitsune', 'Razer Kitsune Leverless',
+   (select id from public.brands where slug='razer'),
+   (select id from public.categories where slug='controller'),
+   4499000, 5, ARRAY['/products/razer-kitsune.png'],
+   '{"Layout":"All-Button Leverless Arcade","Switches":"Low-Profile Linear Optical","Compatibility":"PS5 & PC Tournament Lock","Profile":"Ultra-Slim Aluminum Top"}'::jsonb,
+   'All-button optical precision for fighting games.', false, true)
 on conflict (slug) do update set
   name = excluded.name,
   price_idr = excluded.price_idr,

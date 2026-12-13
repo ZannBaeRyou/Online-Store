@@ -9,8 +9,8 @@ import TextReveal from "@/components/TextReveal";
 import { listProducts } from "@/lib/products";
 
 const stats = [
-  { n: "6+", l: "Flagship brands" },
-  { n: "18", l: "Studio-curated gear" },
+  { n: "9", l: "Flagship brands" },
+  { n: "48", l: "Studio-curated gear" },
   { n: "0ms", l: "Visual clutter" },
 ];
 

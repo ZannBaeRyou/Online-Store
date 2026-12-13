@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import PillNav from "@/components/PillNav";
+import PageTransition from "@/components/PageTransition";
 import SignOutButton from "@/components/SignOutButton";
 import { createSupabaseServerClient, isAdminUser, requireUser } from "@/lib/supabase/server";
 
@@ -56,8 +56,7 @@ async function AccountBody() {
 
 export default function AccountPage() {
   return (
-    <>
-      <PillNav />
+    <PageTransition>
       <main className="min-h-screen bg-ivory pb-24 pt-32">
         <div className="mx-auto max-w-3xl px-6 md:px-14">
           <Suspense fallback={<div className="h-64 rounded-[2.5rem] bg-black/5" />}>
@@ -65,6 +64,6 @@ export default function AccountPage() {
           </Suspense>
         </div>
       </main>
-    </>
+    </PageTransition>
   );
 }

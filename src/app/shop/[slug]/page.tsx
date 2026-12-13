@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import AddToCartButton from "@/components/AddToCartButton";
-import PillNav from "@/components/PillNav";
+import PageTransition from "@/components/PageTransition";
 import ProductCard from "@/components/ProductCard";
 import SmoothScroll from "@/components/SmoothScroll";
 import { formatIDR } from "@/lib/money";
@@ -33,19 +33,23 @@ async function ProductDetailBody({ params }: { params: Promise<{ slug: string }>
       </div>
 
       <div className="grid gap-12 lg:grid-cols-12">
-        <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[2.5rem] bg-[radial-gradient(ellipse_at_50%_35%,#363636_0%,#101010_75%)] lg:col-span-7">
-          {product.images[0] ? (
-            <Image
-              src={product.images[0]}
-              alt={product.name}
-              fill
-              priority
-              className="object-contain p-10 md:p-14"
-              sizes="(min-width:1024px) 55vw, 100vw"
-            />
-          ) : (
-            <span className="text-xs uppercase tracking-[0.3em] text-white/30">Studio view</span>
-          )}
+        <div className="lg:col-span-7">
+          <ViewTransition name={`product-${product.slug}`} share="morph" default="none">
+            <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[2.5rem] bg-[radial-gradient(ellipse_at_50%_35%,#363636_0%,#101010_75%)]">
+              {product.images[0] ? (
+                <Image
+                  src={product.images[0]}
+                  alt={product.name}
+                  fill
+                  priority
+                  className="object-contain p-10 md:p-14"
+                  sizes="(min-width:1024px) 55vw, 100vw"
+                />
+              ) : (
+                <span className="text-xs uppercase tracking-[0.3em] text-white/30">Studio view</span>
+              )}
+            </div>
+          </ViewTransition>
         </div>
 
         <div className="flex flex-col justify-between lg:col-span-5">
@@ -117,9 +121,8 @@ export default function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <>
+    <PageTransition>
       <SmoothScroll />
-      <PillNav />
       <main className="min-h-screen bg-ivory pb-24 pt-28 md:pt-32">
         <Suspense fallback={<div className="mx-auto h-[600px] max-w-6xl animate-pulse rounded-[2.5rem] bg-black/5 px-6" />}>
           <ProductDetailBody params={params} />
@@ -128,6 +131,6 @@ export default function ProductDetailPage({
       <footer className="bg-obsidian px-6 py-10 text-center text-xs text-white/45 md:px-14">
         NOIR is a portfolio demo — not a real store. Payments are simulated.
       </footer>
-    </>
+    </PageTransition>
   );
 }

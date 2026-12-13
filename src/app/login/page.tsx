@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
-import PillNav from "@/components/PillNav";
+import PageTransition from "@/components/PageTransition";
 import { sanitizeNextPath } from "@/lib/safe-next";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
@@ -151,13 +151,12 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <>
-      <PillNav />
+    <PageTransition>
       <main className="flex min-h-screen items-center justify-center bg-obsidian px-6 pb-16 pt-32">
         <Suspense fallback={<div className="h-96 w-full max-w-md rounded-[2.5rem] bg-charcoal" />}>
           <LoginForm />
         </Suspense>
       </main>
-    </>
+    </PageTransition>
   );
 }

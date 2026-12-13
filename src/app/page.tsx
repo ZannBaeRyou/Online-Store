@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import HeroPreviewCard from "@/components/HeroPreviewCard";
-import PillNav from "@/components/PillNav";
+import PageTransition from "@/components/PageTransition";
 import ProductCard from "@/components/ProductCard";
 import SmoothScroll from "@/components/SmoothScroll";
 import TextReveal from "@/components/TextReveal";
@@ -48,7 +48,7 @@ async function CatalogShowcaseSections() {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
             {duo.map((item) => (
-              <ProductCard key={item.slug} product={item} />
+              <ProductCard key={item.slug} product={item} morph={false} />
             ))}
           </div>
         </div>
@@ -78,9 +78,8 @@ async function CatalogShowcaseSections() {
 
 export default function Home() {
   return (
-    <>
+    <PageTransition>
       <SmoothScroll />
-      <PillNav />
 
       <section className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-obsidian px-6 pb-20 pt-36 text-white md:px-14">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,rgba(176,141,60,0.22),transparent_58%)]" />
@@ -171,6 +170,6 @@ export default function Home() {
       <footer className="bg-obsidian px-6 py-10 text-center text-xs text-white/45 md:px-14">
         NOIR is a portfolio demo — not a real store. Payments are simulated. Product names and images belong to their respective brands.
       </footer>
-    </>
+    </PageTransition>
   );
 }

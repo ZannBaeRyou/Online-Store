@@ -1,31 +1,48 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { formatIDR } from "@/lib/money";
 import type { Product } from "@/lib/catalog-data";
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({
+  product,
+  morph = true,
+}: {
+  product: Product;
+  morph?: boolean;
+}) {
   const thumb = product.images[0];
+  const mediaBox = (
+    <div className="relative flex aspect-[4/5] items-center justify-center bg-[radial-gradient(ellipse_at_50%_38%,#383838_0%,#111111_74%)]">
+      {thumb ? (
+        <Image
+          src={thumb}
+          alt={product.name}
+          fill
+          className="object-contain p-8 transition-transform duration-700 ease-out group-hover:scale-105"
+          sizes="(min-width:768px) 33vw, 100vw"
+        />
+      ) : (
+        <span className="text-xs uppercase tracking-[0.3em] text-white/25">Photo soon</span>
+      )}
+      <span className="absolute left-5 top-5 rounded-full border border-white/15 bg-obsidian/50 px-3 py-1 text-[11px] uppercase tracking-widest text-white/75 backdrop-blur-md">
+        {product.category}
+      </span>
+    </div>
+  );
+
   return (
     <Link
       href={`/shop/${product.slug}`}
       className="group flex flex-col overflow-hidden rounded-[2rem] bg-charcoal text-white transition-transform duration-500 hover:-translate-y-1.5"
     >
-      <div className="relative flex aspect-[4/5] items-center justify-center bg-[radial-gradient(ellipse_at_50%_38%,#383838_0%,#111111_74%)]">
-        {thumb ? (
-          <Image
-            src={thumb}
-            alt={product.name}
-            fill
-            className="object-contain p-8 transition-transform duration-700 ease-out group-hover:scale-105"
-            sizes="(min-width:768px) 33vw, 100vw"
-          />
-        ) : (
-          <span className="text-xs uppercase tracking-[0.3em] text-white/25">Photo soon</span>
-        )}
-        <span className="absolute left-5 top-5 rounded-full border border-white/15 bg-obsidian/50 px-3 py-1 text-[11px] uppercase tracking-widest text-white/75 backdrop-blur-md">
-          {product.category}
-        </span>
-      </div>
+      {morph ? (
+        <ViewTransition name={`product-${product.slug}`} share="morph" default="none">
+          {mediaBox}
+        </ViewTransition>
+      ) : (
+        mediaBox
+      )}
       <div className="flex flex-1 flex-col justify-between gap-1 p-6">
         <div>
           <span className="text-xs uppercase tracking-widest text-gold">{product.brand}</span>

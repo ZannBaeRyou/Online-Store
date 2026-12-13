@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import PillNav from "@/components/PillNav";
+import PageTransition from "@/components/PageTransition";
 import ProductCard from "@/components/ProductCard";
 import ShopFilters from "@/components/ShopFilters";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -56,9 +56,8 @@ async function CatalogResults({ searchParams }: { searchParams: SearchParams }) 
 
 export default function ShopPage({ searchParams }: { searchParams: SearchParams }) {
   return (
-    <>
+    <PageTransition>
       <SmoothScroll />
-      <PillNav />
 
       <section className="bg-obsidian px-6 pb-20 pt-36 text-white md:px-14">
         <div className="mx-auto max-w-6xl">
@@ -87,6 +86,6 @@ export default function ShopPage({ searchParams }: { searchParams: SearchParams 
       <footer className="bg-obsidian px-6 py-10 text-center text-xs text-white/45 md:px-14">
         NOIR is a portfolio demo — not a real store. Payments are simulated.
       </footer>
-    </>
+    </PageTransition>
   );
 }

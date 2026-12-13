@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import DemoPayClient from "@/components/DemoPayClient";
-import PillNav from "@/components/PillNav";
+import PageTransition from "@/components/PageTransition";
 import { formatIDR } from "@/lib/money";
 import { createSupabaseServerClient, requireUser } from "@/lib/supabase/server";
 
@@ -43,13 +43,12 @@ async function DemoPayBody({ params }: { params: Promise<{ orderId: string }> })
 
 export default function DemoPayPage({ params }: { params: Promise<{ orderId: string }> }) {
   return (
-    <>
-      <PillNav />
+    <PageTransition>
       <main className="flex min-h-screen items-center justify-center bg-obsidian px-6 pb-16 pt-32">
         <Suspense fallback={<div className="h-96 w-full max-w-md rounded-[2.5rem] bg-charcoal" />}>
           <DemoPayBody params={params} />
         </Suspense>
       </main>
-    </>
+    </PageTransition>
   );
 }

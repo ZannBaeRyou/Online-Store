@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import CartView from "@/components/CartView";
-import PillNav from "@/components/PillNav";
+import PageTransition from "@/components/PageTransition";
 import { requireUser } from "@/lib/supabase/server";
 
 async function ProtectedCart() {
@@ -10,8 +10,7 @@ async function ProtectedCart() {
 
 export default function CartPage() {
   return (
-    <>
-      <PillNav />
+    <PageTransition>
       <main className="min-h-screen bg-ivory pb-24 pt-32">
         <div className="mx-auto max-w-6xl px-6 md:px-14">
           <p className="text-xs uppercase tracking-[0.35em] text-gold">Bag</p>
@@ -21,6 +20,6 @@ export default function CartPage() {
           </Suspense>
         </div>
       </main>
-    </>
+    </PageTransition>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import PillNav from "@/components/PillNav";
+import PageTransition from "@/components/PageTransition";
 import { formatIDR } from "@/lib/money";
 import { createSupabaseServerClient, requireUser } from "@/lib/supabase/server";
 
@@ -54,8 +54,7 @@ async function OrdersListBody() {
 
 export default function OrdersPage() {
   return (
-    <>
-      <PillNav />
+    <PageTransition>
       <main className="min-h-screen bg-ivory pb-24 pt-32">
         <div className="mx-auto max-w-4xl px-6 md:px-14">
           <p className="text-xs uppercase tracking-[0.35em] text-gold">Account</p>
@@ -65,6 +64,6 @@ export default function OrdersPage() {
           </Suspense>
         </div>
       </main>
-    </>
+    </PageTransition>
   );
 }

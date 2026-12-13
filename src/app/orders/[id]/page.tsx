@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import PillNav from "@/components/PillNav";
+import PageTransition from "@/components/PageTransition";
 import { formatIDR } from "@/lib/money";
 import { createSupabaseServerClient, requireUser } from "@/lib/supabase/server";
 
@@ -97,8 +97,7 @@ async function OrderDetailBody({ params }: { params: Promise<{ id: string }> }) 
 
 export default function OrderStatusPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <>
-      <PillNav />
+    <PageTransition>
       <main className="min-h-screen bg-ivory pb-24 pt-32">
         <div className="mx-auto max-w-3xl px-6 md:px-14">
           <Suspense fallback={<div className="h-80 rounded-[2.5rem] bg-black/5" />}>
@@ -106,6 +105,6 @@ export default function OrderStatusPage({ params }: { params: Promise<{ id: stri
           </Suspense>
         </div>
       </main>
-    </>
+    </PageTransition>
   );
 }

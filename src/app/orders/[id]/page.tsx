@@ -34,7 +34,7 @@ async function OrderDetailBody({ params }: { params: Promise<{ id: string }> }) 
   const rows = (items ?? []) as unknown as ItemRow[];
 
   return (
-    <div className="rounded-[2.5rem] border border-black/10 bg-white/80 p-8 md:p-10">
+    <div className="rounded-[2.5rem] border border-black/10 bg-fog-card/90 p-8 md:p-10">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 pb-6">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-gold">Order status</p>
@@ -86,7 +86,7 @@ async function OrderDetailBody({ params }: { params: Promise<{ id: string }> }) 
         )}
         <Link
           href="/shop"
-          className="rounded-full bg-obsidian px-6 py-3 text-xs font-medium uppercase tracking-widest text-ivory hover:bg-gold"
+          className="rounded-full bg-obsidian px-6 py-3 text-xs font-medium uppercase tracking-widest text-white hover:bg-gold"
         >
           Back to shop
         </Link>

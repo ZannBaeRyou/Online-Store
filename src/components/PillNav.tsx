@@ -118,7 +118,7 @@ export default function PillNav() {
             ref={pillRef}
             aria-hidden="true"
             style={{ opacity: 0 }}
-            className="pointer-events-none absolute bottom-1 left-0 top-1 rounded-full bg-ivory shadow-sm transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="pointer-events-none absolute bottom-1 left-0 top-1 rounded-full bg-white shadow-sm transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           />
           {links.map((l) => {
             const isActive = activeKey === l.key;
@@ -157,7 +157,7 @@ export default function PillNav() {
             aria-current={isCartActive ? "page" : undefined}
             className={`relative rounded-full border px-5 py-2 text-xs font-medium tracking-wide transition-all duration-300 ${
               isCartActive
-                ? "border-ivory bg-ivory text-obsidian"
+                ? "border-white bg-white text-obsidian"
                 : "border-gold/45 bg-white/5 text-white hover:border-gold hover:bg-gold hover:text-white"
             }`}
           >
@@ -183,7 +183,7 @@ export default function PillNav() {
                     }}
                     className={`block rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? "bg-ivory text-obsidian"
+                        ? "bg-white text-obsidian"
                         : "text-white/80 hover:bg-white/5 hover:text-gold"
                     }`}
                   >

@@ -115,7 +115,7 @@ export default function AdminProductsClient({
     <div className="space-y-12">
       <form
         onSubmit={handleCreate}
-        className="grid gap-4 rounded-[2rem] border border-black/10 bg-white/80 p-7 md:grid-cols-3"
+        className="grid gap-4 rounded-[2rem] border border-black/10 bg-fog-card/90 p-7 md:grid-cols-3"
       >
         <div className="md:col-span-3">
           <p className="text-xs uppercase tracking-[0.25em] text-gold">Add product</p>
@@ -195,7 +195,7 @@ export default function AdminProductsClient({
         <button
           type="submit"
           disabled={busy}
-          className="rounded-full bg-obsidian px-6 py-3 text-xs font-medium uppercase tracking-widest text-ivory transition-colors hover:bg-gold disabled:opacity-50"
+          className="rounded-full bg-obsidian px-6 py-3 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-gold disabled:opacity-50"
         >
           {busy ? "Saving..." : "Create product"}
         </button>
@@ -203,7 +203,7 @@ export default function AdminProductsClient({
         {statusMsg && <p className="text-xs text-gold-hover md:col-span-3">{statusMsg}</p>}
       </form>
 
-      <div className="overflow-hidden rounded-[2rem] border border-black/10 bg-white/80">
+      <div className="overflow-hidden rounded-[2rem] border border-black/10 bg-fog-card/90">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-black/10 bg-black/[0.03] text-xs uppercase tracking-widest text-stone">
             <tr>

@@ -95,7 +95,7 @@ export default function AddToCartButton({
         type="button"
         disabled={stock <= 0 || status === "loading"}
         onClick={submitAdd}
-        className="w-full rounded-full bg-obsidian px-8 py-4 text-sm font-medium uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-gold disabled:cursor-not-allowed disabled:bg-stone/40"
+        className="w-full rounded-full bg-obsidian px-8 py-4 text-sm font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-gold disabled:cursor-not-allowed disabled:bg-stone/40"
       >
         {stock <= 0
           ? "Out of stock"

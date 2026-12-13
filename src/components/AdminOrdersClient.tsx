@@ -28,7 +28,7 @@ export default function AdminOrdersClient({ initialOrders }: { initialOrders: Ad
   }
 
   return (
-    <div className="overflow-hidden rounded-[2rem] border border-black/10 bg-white/80">
+    <div className="overflow-hidden rounded-[2rem] border border-black/10 bg-fog-card/90">
       <table className="w-full text-left text-sm">
         <thead className="border-b border-black/10 bg-black/[0.03] text-xs uppercase tracking-widest text-stone">
           <tr>

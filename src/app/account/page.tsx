@@ -14,7 +14,7 @@ async function AccountBody() {
   const isAdmin = profile?.role === "admin";
 
   return (
-    <div className="space-y-8 rounded-[2.5rem] border border-black/10 bg-white/80 p-8 md:p-10">
+    <div className="space-y-8 rounded-[2.5rem] border border-black/10 bg-fog-card/90 p-8 md:p-10">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-black/10 pb-6">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-gold">Member account</p>
@@ -31,7 +31,7 @@ async function AccountBody() {
       <div className="flex flex-wrap items-center gap-3">
         <Link
           href="/orders"
-          className="rounded-full bg-obsidian px-6 py-3 text-xs font-medium uppercase tracking-widest text-ivory transition-colors hover:bg-gold"
+          className="rounded-full bg-obsidian px-6 py-3 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-gold"
         >
           Order history
         </Link>
@@ -57,7 +57,7 @@ async function AccountBody() {
 
 function AccountSkeleton() {
   return (
-    <div className="space-y-8 rounded-[2.5rem] border border-black/10 bg-white/80 p-8 md:p-10">
+    <div className="space-y-8 rounded-[2.5rem] border border-black/10 bg-fog-card/90 p-8 md:p-10">
       <div className="flex items-start justify-between border-b border-black/10 pb-6">
         <div className="space-y-3">
           <div className="h-3 w-28 animate-pulse rounded-full bg-gold/25" />

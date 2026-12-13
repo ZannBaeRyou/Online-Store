@@ -26,7 +26,7 @@ export default function AdminNav({ active }: { active: "overview" | "products" |
               href={it.href}
               className={`rounded-full px-4 py-2 text-xs uppercase tracking-widest transition-colors ${
                 active === it.key
-                  ? "bg-ivory text-obsidian"
+                  ? "bg-white text-obsidian"
                   : "text-white/70 hover:bg-white/10 hover:text-white"
               }`}
             >

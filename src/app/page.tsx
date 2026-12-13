@@ -40,7 +40,7 @@ async function CatalogShowcaseSections() {
             </p>
             <Link
               href="/shop"
-              className="mt-7 inline-block rounded-full bg-obsidian px-6 py-3 text-xs font-medium uppercase tracking-widest text-ivory transition-colors hover:bg-gold"
+              className="mt-7 inline-block rounded-full bg-obsidian px-6 py-3 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-gold"
             >
               Browse full catalog
             </Link>
@@ -156,7 +156,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid gap-6 rounded-[2rem] border border-black/10 bg-white/60 p-8 lg:col-span-5">
+          <div className="grid gap-6 rounded-[2rem] border border-black/10 bg-fog-card/85 p-8 lg:col-span-5">
             {stats.map((s) => (
               <div key={s.l} className="flex items-baseline justify-between border-b border-black/10 pb-4 last:border-b-0 last:pb-0">
                 <div className="text-5xl font-light tracking-tight">{s.n}</div>

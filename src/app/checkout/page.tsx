@@ -10,7 +10,7 @@ async function ProtectedCheckout() {
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
     return (
-      <div className="rounded-[2rem] border border-black/10 bg-white/70 p-10 text-center text-sm text-stone">
+      <div className="rounded-[2rem] border border-black/10 bg-fog-card/85 p-10 text-center text-sm text-stone">
         Supabase database is not configured yet (.env.local missing).
       </div>
     );

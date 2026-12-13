@@ -55,7 +55,7 @@ async function AdminDashboardBody() {
           <p className="mt-2 text-xs text-white/50">Paid & shipped demo orders</p>
         </div>
 
-        <div className="rounded-[2rem] border border-black/10 bg-white/80 p-7">
+        <div className="rounded-[2rem] border border-black/10 bg-fog-card/90 p-7">
           <p className="text-xs uppercase tracking-[0.25em] text-stone">Orders by status</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {["pending", "paid", "shipped", "failed", "cancelled"].map((s) => (
@@ -69,14 +69,14 @@ async function AdminDashboardBody() {
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-black/10 bg-white/80 p-7">
+        <div className="rounded-[2rem] border border-black/10 bg-fog-card/90 p-7">
           <p className="text-xs uppercase tracking-[0.25em] text-stone">Total orders</p>
           <p className="mt-3 text-4xl font-light text-obsidian">{allOrders.length}</p>
         </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-[2rem] border border-black/10 bg-white/80 p-7">
+        <div className="rounded-[2rem] border border-black/10 bg-fog-card/90 p-7">
           <h2 className="text-xs uppercase tracking-[0.25em] text-stone">Top selling hardware</h2>
           {topProducts.length === 0 ? (
             <p className="mt-4 text-sm text-stone">No paid items recorded yet.</p>
@@ -92,7 +92,7 @@ async function AdminDashboardBody() {
           )}
         </div>
 
-        <div className="rounded-[2rem] border border-black/10 bg-white/80 p-7">
+        <div className="rounded-[2rem] border border-black/10 bg-fog-card/90 p-7">
           <h2 className="text-xs uppercase tracking-[0.25em] text-stone">Lowest stock watchlist</h2>
           <ul className="mt-4 divide-y divide-black/10 text-sm">
             {(products ?? []).map((p) => (

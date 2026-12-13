@@ -75,12 +75,12 @@ export default function CartView() {
 
   if (cart.items.length === 0) {
     return (
-      <div className="rounded-[2.5rem] border border-black/10 bg-white/70 px-8 py-20 text-center">
+      <div className="rounded-[2.5rem] border border-black/10 bg-fog-card/85 px-8 py-20 text-center">
         <p className="text-xl font-medium text-obsidian">Your cart is empty.</p>
         <p className="mt-2 text-sm text-stone">Curate your desk setup from our hardware collection.</p>
         <Link
           href="/shop"
-          className="mt-8 inline-block rounded-full bg-obsidian px-7 py-3 text-xs font-medium uppercase tracking-widest text-ivory transition-colors hover:bg-gold"
+          className="mt-8 inline-block rounded-full bg-obsidian px-7 py-3 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-gold"
         >
           Browse catalog
         </Link>
@@ -99,7 +99,7 @@ export default function CartView() {
         {cart.items.map((item) => (
           <div
             key={item.id}
-            className="flex flex-col gap-5 rounded-[2rem] border border-black/10 bg-white/80 p-5 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-5 rounded-[2rem] border border-black/10 bg-fog-card/90 p-5 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex items-center gap-5">
               <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-charcoal">

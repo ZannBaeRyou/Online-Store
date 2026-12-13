@@ -30,7 +30,7 @@ function FilterPillGroup({
         type="button"
         onClick={() => onSelect("")}
         className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
-          !activeValue ? "bg-obsidian text-ivory" : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
+          !activeValue ? "bg-obsidian text-white" : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
         }`}
       >
         All
@@ -42,7 +42,7 @@ function FilterPillGroup({
           onClick={() => onSelect(activeValue === opt.slug ? "" : opt.slug)}
           className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
             activeValue === opt.slug
-              ? "bg-obsidian text-ivory"
+              ? "bg-obsidian text-white"
               : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
           }`}
         >
@@ -98,7 +98,7 @@ export default function ShopFilters({
   }
 
   return (
-    <div className="rounded-[2rem] border border-black/10 bg-white/75 p-4 backdrop-blur-sm md:p-5">
+    <div className="rounded-[2rem] border border-black/10 bg-fog-card/90 p-4 backdrop-blur-sm md:p-5">
       <div className="flex flex-wrap items-center gap-2.5">
         <form onSubmit={handleSearchSubmit} className="flex min-w-[200px] flex-1 gap-2">
           <input
@@ -111,7 +111,7 @@ export default function ShopFilters({
           <button
             type="submit"
             disabled={isPending}
-            className="rounded-full bg-obsidian px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-ivory transition-colors hover:bg-gold disabled:opacity-50"
+            className="rounded-full bg-obsidian px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-white transition-colors hover:bg-gold disabled:opacity-50"
           >
             Search
           </button>
@@ -123,7 +123,7 @@ export default function ShopFilters({
           onClick={() => setOpen((v) => !v)}
           className={`flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-medium uppercase tracking-widest transition-colors ${
             open
-              ? "border-obsidian bg-obsidian text-ivory"
+              ? "border-obsidian bg-obsidian text-white"
               : "border-black/15 bg-ivory text-obsidian hover:border-gold"
           }`}
         >

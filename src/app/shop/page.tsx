@@ -33,7 +33,7 @@ async function CatalogResults({ searchParams }: { searchParams: SearchParams }) 
 
   if (products.length === 0) {
     return (
-      <div className="rounded-[2rem] border border-black/10 bg-white/50 px-6 py-20 text-center">
+      <div className="rounded-[2rem] border border-black/10 bg-fog-card/80 px-6 py-20 text-center">
         <p className="text-lg font-medium text-obsidian">No hardware matches your filters.</p>
         <p className="mt-2 text-sm text-stone">Try clearing one of the brand, category, or price filters.</p>
       </div>

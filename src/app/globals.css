@@ -3,8 +3,9 @@
 :root {
   --obsidian: #0d0d0d;
   --charcoal: #161616;
-  --ivory: #f4f4f2;
-  --stone: #7a7a7a;
+  --ivory: #c0c0bc;
+  --fog-card: #cececa;
+  --stone: #4a4a47;
   --gold: #b08d3c;
   --gold-hover: #8f7230;
 }
@@ -13,6 +14,7 @@
   --color-obsidian: var(--obsidian);
   --color-charcoal: var(--charcoal);
   --color-ivory: var(--ivory);
+  --color-fog-card: var(--fog-card);
   --color-stone: var(--stone);
   --color-gold: var(--gold);
   --color-gold-hover: var(--gold-hover);

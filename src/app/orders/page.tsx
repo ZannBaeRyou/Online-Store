@@ -19,11 +19,11 @@ async function OrdersListBody() {
 
   if (!orders || orders.length === 0) {
     return (
-      <div className="rounded-[2rem] border border-black/10 bg-white/70 p-14 text-center">
+      <div className="rounded-[2rem] border border-black/10 bg-fog-card/85 p-14 text-center">
         <p className="text-lg font-medium">No orders yet.</p>
         <Link
           href="/shop"
-          className="mt-6 inline-block rounded-full bg-obsidian px-6 py-3 text-xs uppercase tracking-widest text-ivory hover:bg-gold"
+          className="mt-6 inline-block rounded-full bg-obsidian px-6 py-3 text-xs uppercase tracking-widest text-white hover:bg-gold"
         >
           Start shopping
         </Link>
@@ -37,7 +37,7 @@ async function OrdersListBody() {
         <Link
           key={o.id}
           href={`/orders/${o.id}`}
-          className="flex items-center justify-between rounded-[2rem] border border-black/10 bg-white/80 px-6 py-5 transition-colors hover:border-gold"
+          className="flex items-center justify-between rounded-[2rem] border border-black/10 bg-fog-card/90 px-6 py-5 transition-colors hover:border-gold"
         >
           <div>
             <div className="font-mono text-xs text-stone">#{o.id.slice(0, 8)}</div>

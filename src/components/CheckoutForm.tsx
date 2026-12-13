@@ -49,7 +49,7 @@ export default function CheckoutForm({
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-10 lg:grid-cols-12">
-      <div className="space-y-5 rounded-[2.5rem] border border-black/10 bg-white/80 p-8 lg:col-span-7">
+      <div className="space-y-5 rounded-[2.5rem] border border-black/10 bg-fog-card/90 p-8 lg:col-span-7">
         <p className="text-xs uppercase tracking-[0.3em] text-gold">Shipping details</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block text-xs uppercase tracking-widest text-stone">

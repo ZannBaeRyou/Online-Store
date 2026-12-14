@@ -24,31 +24,35 @@ function FilterPillGroup({
   onSelect: (slug: string) => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-2 text-[11px] uppercase tracking-[0.2em] text-stone">{label}</span>
-      <button
-        type="button"
-        onClick={() => onSelect("")}
-        className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
-          !activeValue ? "bg-obsidian text-white" : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
-        }`}
-      >
-        All
-      </button>
-      {options.map((opt) => (
+    <div className="flex flex-col gap-2.5 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-start">
+      <span className="w-24 shrink-0 pt-1.5 text-[11px] uppercase tracking-[0.22em] text-stone">
+        {label}
+      </span>
+      <div className="flex flex-wrap gap-2">
         <button
-          key={opt.slug}
           type="button"
-          onClick={() => onSelect(activeValue === opt.slug ? "" : opt.slug)}
+          onClick={() => onSelect("")}
           className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
-            activeValue === opt.slug
-              ? "bg-obsidian text-white"
-              : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
+            !activeValue ? "bg-obsidian text-white" : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
           }`}
         >
-          {opt.name}
+          All
         </button>
-      ))}
+        {options.map((opt) => (
+          <button
+            key={opt.slug}
+            type="button"
+            onClick={() => onSelect(activeValue === opt.slug ? "" : opt.slug)}
+            className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
+              activeValue === opt.slug
+                ? "bg-obsidian text-white"
+                : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
+            }`}
+          >
+            {opt.name}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -156,7 +160,7 @@ export default function ShopFilters({
         }`}
       >
         <div className="overflow-hidden">
-          <div className="mt-4 space-y-4 border-t border-black/10 pt-5">
+          <div className="mt-4 divide-y divide-black/10 border-t border-black/10 pt-5">
             <FilterPillGroup
               label="Category"
               options={categories}
@@ -169,25 +173,29 @@ export default function ShopFilters({
               activeValue={activeBrand}
               onSelect={(v) => pushParams({ brand: v })}
             />
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-2 text-[11px] uppercase tracking-[0.2em] text-stone">Price</span>
-              {PRICE_RANGES.map((r) => {
-                const isActive = activeMin === r.min && activeMax === r.max;
-                return (
-                  <button
-                    key={r.label}
-                    type="button"
-                    onClick={() => pushParams({ minPrice: r.min, maxPrice: r.max })}
-                    className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
-                      isActive
-                        ? "bg-gold text-white"
-                        : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
-                    }`}
-                  >
-                    {r.label}
-                  </button>
-                );
-              })}
+            <div className="flex flex-col gap-2.5 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center">
+              <span className="w-24 shrink-0 text-[11px] uppercase tracking-[0.22em] text-stone">
+                Price
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {PRICE_RANGES.map((r) => {
+                  const isActive = activeMin === r.min && activeMax === r.max;
+                  return (
+                    <button
+                      key={r.label}
+                      type="button"
+                      onClick={() => pushParams({ minPrice: r.min, maxPrice: r.max })}
+                      className={`rounded-full px-4 py-1.5 text-xs transition-colors ${
+                        isActive
+                          ? "bg-gold text-white"
+                          : "border border-black/10 bg-ivory text-obsidian hover:border-gold"
+                      }`}
+                    >
+                      {r.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

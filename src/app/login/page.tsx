@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import PageTransition from "@/components/PageTransition";
 import { sanitizeNextPath } from "@/lib/safe-next";
+import { normalizeIndoPhone } from "@/lib/phone";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 function LoginForm() {
@@ -52,15 +53,16 @@ function LoginForm() {
     }
   }
 
-  async function handlePhoneSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function requestOtp(verifyToken?: string) {
+    const normalized = normalizeIndoPhone(phone);
+    setPhone(normalized);
     setBusy(true);
     setFeedback("");
     try {
       const res = await fetch("/api/auth/otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(otpSent ? { phone, token: otp } : { phone }),
+        body: JSON.stringify(verifyToken ? { phone: normalized, token: verifyToken } : { phone: normalized }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -80,6 +82,11 @@ function LoginForm() {
     } finally {
       setBusy(false);
     }
+  }
+
+  function handlePhoneSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    void requestOtp(otpSent ? otp : undefined);
   }
 
   return (
@@ -146,21 +153,48 @@ function LoginForm() {
           type="tel"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          placeholder="+6281234567890"
+          placeholder="081234567890 or +6281234567890"
+          readOnly={otpSent}
           required
-          className="w-full rounded-full border border-white/15 bg-obsidian px-5 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold"
+          className={`w-full rounded-full border border-white/15 bg-obsidian px-5 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold ${
+            otpSent ? "opacity-60" : ""
+          }`}
         />
 
         {otpSent && (
-          <input
-            type="text"
-            inputMode="numeric"
-            value={otp}
-            onChange={(e) => setOtp(e.target.value)}
-            placeholder="6-digit SMS code"
-            required
-            className="w-full rounded-full border border-white/15 bg-obsidian px-5 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold"
-          />
+          <>
+            <input
+              type="text"
+              inputMode="numeric"
+              value={otp}
+              onChange={(e) => setOtp(e.target.value)}
+              placeholder="6-digit SMS code"
+              required
+              className="w-full rounded-full border border-white/15 bg-obsidian px-5 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold"
+            />
+            <div className="flex items-center justify-between px-2 text-[11px] text-white/55">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  setOtpSent(false);
+                  setOtp("");
+                  setFeedback("");
+                }}
+                className="underline-offset-4 transition-colors hover:text-white hover:underline disabled:opacity-50"
+              >
+                Change number
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void requestOtp()}
+                className="text-gold underline-offset-4 transition-colors hover:text-white hover:underline disabled:opacity-50"
+              >
+                Resend code
+              </button>
+            </div>
+          </>
         )}
 
         <button

@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isValidE164Phone, normalizeIndoPhone } from "@/lib/phone";
 import { rateLimit } from "@/lib/ratelimit";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -15,12 +16,13 @@ function getClientIp(request: NextRequest): string {
 export async function POST(request: NextRequest) {
   const ip = getClientIp(request);
   const body = await request.json().catch(() => ({}));
-  const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+  const rawPhone = typeof body.phone === "string" ? body.phone : "";
+  const phone = normalizeIndoPhone(rawPhone);
   const token = typeof body.token === "string" ? body.token.trim() : "";
 
-  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+  if (!isValidE164Phone(phone)) {
     return NextResponse.json(
-      { error: "Enter a valid phone number in international format (e.g. +6281234567890)." },
+      { error: "Enter a valid phone number (e.g. 081234567890 or +6281234567890)." },
       { status: 400 },
     );
   }

@@ -9,7 +9,7 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 function LoginForm() {
   const params = useSearchParams();
-  const nextPath = sanitizeNextPath(params.get("next"), "/shop");
+  const nextPath = sanitizeNextPath(params.get("next"), "/");
   const urlError = params.get("error");
 
   const [busy, setBusy] = useState(false);

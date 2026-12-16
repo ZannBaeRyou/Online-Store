@@ -49,11 +49,11 @@ function LoginForm() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-[2.5rem] border border-white/10 bg-charcoal p-8 text-white shadow-2xl md:p-10">
-      <p className="text-xs uppercase tracking-[0.35em] text-gold">Member access</p>
+    <div className="w-full max-w-sm rounded-[2.25rem] border border-white/10 bg-obsidian p-8 text-white shadow-2xl md:p-9">
+      <p className="text-[11px] uppercase tracking-[0.35em] text-gold">Member access</p>
       <h1 className="mt-3 text-3xl font-medium tracking-tight">Sign in to FZN</h1>
-      <p className="mt-2 text-sm text-white/60">
-        Create or access your account to reserve gear in your cart and track orders.
+      <p className="mt-2 text-xs leading-relaxed text-white/60">
+        Continue with your verified Google or Facebook account.
       </p>
 
       <div className="mt-8 space-y-3">
@@ -90,7 +90,7 @@ function LoginForm() {
           type="button"
           disabled={busy}
           onClick={() => signInOAuth("facebook")}
-          className="flex w-full items-center justify-center rounded-full border border-white/15 bg-obsidian/60 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-gold hover:text-gold disabled:opacity-50"
+          className="flex w-full items-center justify-center rounded-full border border-white/15 bg-charcoal/80 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-gold hover:text-gold disabled:opacity-50"
         >
           <span className="inline-flex w-48 items-center gap-3">
             <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="#1877F2" aria-hidden="true">
@@ -120,10 +120,38 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <PageTransition>
-      <main className="flex min-h-screen items-center justify-center bg-obsidian px-6 pb-16 pt-28">
-        <Suspense fallback={<div className="h-[340px] w-full max-w-md rounded-[2.5rem] bg-charcoal" />}>
-          <LoginForm />
-        </Suspense>
+      <main className="grid min-h-screen lg:grid-cols-12">
+        <section className="relative flex flex-col justify-between overflow-hidden bg-obsidian px-8 pb-12 pt-32 text-white md:px-14 lg:col-span-6 lg:py-14 lg:pt-36">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,rgba(176,141,60,0.22),transparent_60%)]" />
+          <div className="relative z-10 max-w-md">
+            <p className="text-[11px] uppercase tracking-[0.35em] text-gold">FZN Member Vault</p>
+            <h2 className="mt-4 text-4xl font-medium leading-[1.08] tracking-tight md:text-5xl">
+              Curated gear.
+              <br />
+              Instant access.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-white/60">
+              Reserve flagship peripherals in your bag, track simulated demo orders, and manage your
+              member profile in one place.
+            </p>
+          </div>
+
+          <div className="relative z-10 mt-12 flex items-end justify-between">
+            <div className="select-none text-[18vw] font-semibold leading-[0.85] tracking-tighter text-white/[0.06] lg:text-[9vw]">
+              FZN
+            </div>
+            <div className="text-right font-mono text-[11px] uppercase tracking-widest text-white/40">
+              <div>48 Studio Pieces</div>
+              <div className="mt-1 text-gold">Curated by Fauzan</div>
+            </div>
+          </div>
+        </section>
+
+        <section className="fog-surface flex items-center justify-center bg-ivory px-6 py-16 lg:col-span-6 lg:pt-28">
+          <Suspense fallback={<div className="h-[340px] w-full max-w-sm rounded-[2.25rem] bg-obsidian" />}>
+            <LoginForm />
+          </Suspense>
+        </section>
       </main>
     </PageTransition>
   );

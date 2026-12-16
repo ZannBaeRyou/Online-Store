@@ -1,22 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import PageTransition from "@/components/PageTransition";
 import { sanitizeNextPath } from "@/lib/safe-next";
-import { normalizeIndoPhone } from "@/lib/phone";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 function LoginForm() {
-  const router = useRouter();
   const params = useSearchParams();
   const nextPath = sanitizeNextPath(params.get("next"), "/shop");
   const urlError = params.get("error");
 
-  const [phone, setPhone] = useState("+62");
-  const [otp, setOtp] = useState("");
-  const [otpSent, setOtpSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(urlError ? "Authentication failed. Please try again." : "");
 
@@ -51,42 +46,6 @@ function LoginForm() {
       setFeedback(error.message);
       setBusy(false);
     }
-  }
-
-  async function requestOtp(verifyToken?: string) {
-    const normalized = normalizeIndoPhone(phone);
-    setPhone(normalized);
-    setBusy(true);
-    setFeedback("");
-    try {
-      const res = await fetch("/api/auth/otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(verifyToken ? { phone: normalized, token: verifyToken } : { phone: normalized }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setFeedback(data.error ?? "OTP request failed.");
-        setBusy(false);
-        return;
-      }
-      if (data.verified) {
-        router.push(nextPath);
-        router.refresh();
-        return;
-      }
-      setOtpSent(true);
-      setFeedback("Verification code sent via SMS.");
-    } catch {
-      setFeedback("Network error while sending OTP.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  function handlePhoneSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    void requestOtp(otpSent ? otp : undefined);
   }
 
   return (
@@ -142,78 +101,14 @@ function LoginForm() {
         </button>
       </div>
 
-      <div className="my-7 flex items-center gap-3 text-xs uppercase tracking-widest text-white/35">
-        <span className="h-px flex-1 bg-white/10" />
-        <span>or phone otp</span>
-        <span className="h-px flex-1 bg-white/10" />
-      </div>
-
-      <form onSubmit={handlePhoneSubmit} className="space-y-3">
-        <input
-          type="tel"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          placeholder="081234567890 or +6281234567890"
-          readOnly={otpSent}
-          required
-          className={`w-full rounded-full border border-white/15 bg-obsidian px-5 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold ${
-            otpSent ? "opacity-60" : ""
-          }`}
-        />
-
-        {otpSent && (
-          <>
-            <input
-              type="text"
-              inputMode="numeric"
-              value={otp}
-              onChange={(e) => setOtp(e.target.value)}
-              placeholder="6-digit SMS code"
-              required
-              className="w-full rounded-full border border-white/15 bg-obsidian px-5 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold"
-            />
-            <div className="flex items-center justify-between px-2 text-[11px] text-white/55">
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => {
-                  setOtpSent(false);
-                  setOtp("");
-                  setFeedback("");
-                }}
-                className="underline-offset-4 transition-colors hover:text-white hover:underline disabled:opacity-50"
-              >
-                Change number
-              </button>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void requestOtp()}
-                className="text-gold underline-offset-4 transition-colors hover:text-white hover:underline disabled:opacity-50"
-              >
-                Resend code
-              </button>
-            </div>
-          </>
-        )}
-
-        <button
-          type="submit"
-          disabled={busy}
-          className="w-full rounded-full border border-gold/60 bg-gold/15 px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold hover:text-white disabled:opacity-50"
-        >
-          {otpSent ? "Verify & continue" : "Send SMS code"}
-        </button>
-      </form>
-
       {feedback && (
-        <p className="mt-4 text-center text-xs text-gold" role="status">
+        <p className="mt-5 text-center text-xs text-gold" role="status">
           {feedback}
         </p>
       )}
 
-      <p className="mt-6 text-center text-[11px] text-white/40">
-        Portfolio demo · Facebook Login requires tester approval until app review ·{" "}
+      <p className="mt-7 text-center text-[11px] text-white/40">
+        Portfolio demo ·{" "}
         <Link href="/shop" className="underline hover:text-white">
           Return to shop
         </Link>
@@ -225,8 +120,8 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <PageTransition>
-      <main className="flex min-h-screen items-center justify-center bg-obsidian px-6 pb-16 pt-32">
-        <Suspense fallback={<div className="h-96 w-full max-w-md rounded-[2.5rem] bg-charcoal" />}>
+      <main className="flex min-h-screen items-center justify-center bg-obsidian px-6 pb-16 pt-28">
+        <Suspense fallback={<div className="h-[340px] w-full max-w-md rounded-[2.5rem] bg-charcoal" />}>
           <LoginForm />
         </Suspense>
       </main>
